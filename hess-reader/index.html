@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hess chart reader</title>
-<meta name="claude:search" content="A clinical tool with two sections. The Hess chart reader redraws both eyes from muscle values, names the likely pattern and checks it against an orbital fracture. The socket section takes findings from an anophthalmic socket and suggests dermis fat graft or fat injection, with a labelled diagram and cited evidence. Both copy a text summary.">
+<meta name="claude:search" content="A teaching tool with three sections. The Learn tab has a guided chart-reading lesson, quizzes with explained answers and key terms. The Hess chart reader redraws both eyes from muscle values, names the likely pattern and checks it against an orbital fracture. The socket section takes findings from an anophthalmic socket and suggests dermis fat graft or fat injection, with a labelled diagram and cited evidence. Both copy a text summary.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--ink:light-dark(#14161b,#eef0f4);--soft:light-dark(#50545e,#b3b8c4);--line:light-dark(#c9ccd3,#3b404b);
@@ -67,6 +67,25 @@ footer p{max-width:80ch;margin-bottom:8px}
 #orient{background:light-dark(#f4dfd3,#2c1c16)}
 #purse{background:light-dark(#dfeaf6,#122338)}
 @media(max-width:560px){.pics{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;display:grid;gap:8px}
+.steps button,.opts button{width:100%;text-align:start;padding:10px 14px;line-height:1.35}
+.steps button[aria-expanded=true]{background:var(--key);color:var(--on);border-color:var(--key)}
+.steps p{padding:10px 14px 8px;max-width:62ch}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo>div{padding:14px;text-align:center}.duo svg{display:block;width:100%;height:auto;margin-block:8px}
+.duo .l{background:var(--lf);--k:var(--lk)}.duo .r{background:var(--rf);--k:var(--rk)}.duo h4{margin:0;font-size:18px;color:var(--k)}
+#nano{background:light-dark(#f4dfd3,#2c1c16)}#nano svg{display:block;width:100%;height:auto}#nano table{border-collapse:collapse;width:100%;margin-top:14px;font-size:15px}#nano th,#nano td{text-align:start;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid light-dark(#cfae9c,#6b4a3c)}
+#quiz{background:light-dark(#fbe9b6,#2e260f)}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.topics button[aria-pressed=true]{background:var(--key);color:var(--on);border-color:var(--key)}
+.opts{display:grid;gap:10px;margin-top:16px}.opts button{font-weight:400}.opts button:disabled{cursor:default;opacity:1;color:var(--ink)}
+.opts b{display:block;font-size:14px}.opts .ok{border:3px solid light-dark(#0b6b3a,#6fd6a0)}.opts .ok b{color:light-dark(#0b6b3a,#6fd6a0)}
+.opts .bad{border:3px solid var(--lk)}.opts .bad b{color:var(--lk)}
+#qFb{margin-top:16px;display:grid;gap:10px;max-width:66ch}#qNext{justify-self:start;background:var(--key);color:var(--on)}
+#qStem{font-size:20px;line-height:1.35;font-weight:700;max-width:52ch;text-wrap:balance}
+.goals{padding-inline-start:1.2em;display:grid;gap:6px;max-width:72ch}
+.terms{grid-template-columns:200px minmax(0,1fr);gap:12px 24px;max-width:900px}.terms dt{color:var(--ink);font-weight:700}.terms dd{font-weight:400}
+@media(max-width:700px){.terms{grid-template-columns:minmax(0,1fr);gap:2px}.terms dd{margin-bottom:12px}.duo>div{padding:10px 6px}nav a{padding-inline:9px}}
 nav{background:var(--key)}nav .wrap{display:flex;gap:4px;padding-inline:12px}
 nav a{color:var(--on);text-decoration:none;font-weight:700;padding:12px 14px;min-height:48px;border-bottom:4px solid transparent}
 nav a[aria-current=page]{border-color:currentColor}
@@ -86,8 +105,65 @@ nav a[aria-current=page]{border-color:currentColor}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap"><a href="#hess">Hess chart</a><a href="#socket">Anophthalmic socket</a></div></nav>
-<div id="vHess">
+<nav aria-label="Sections"><div class="wrap"><a href="#learn">Learn</a><a href="#hess">Hess chart</a><a href="#socket">Socket</a></div></nav>
+<div id="vLearn">
+<header><div class="wrap">
+  <h1>Learn Hess charts, socket surgery and nanofat</h1>
+  <p>Work through the chart, then test yourself. By the end you should be able to:</p>
+  <ul class="goals"><li>find the affected eye, the weak muscle and its yoke on a Hess chart</li><li>tell a likely paresis from a likely restriction, and say how you would confirm it</li><li>choose between a dermis fat graft and fat injection, and place the graft correctly</li><li>explain what nanofat can and cannot do around the eye</li></ul>
+</div></header>
+<main>
+<section style="padding-top:8px"><div class="wrap two">
+  <div><h2>Read a Hess chart in five steps</h2><ol class="steps" id="steps"></ol></div>
+  <div><div class="duo" id="stepPic"></div><p class="note" style="margin-top:8px">A constructed example. The dashed squares are normal and the solid lines are the eye being tested. A ring marks where to look.</p></div>
+</div></section>
+<section id="nano"><div class="wrap">
+  <h2>Nanofat: a skin treatment, not a filler</h2>
+  <p style="font-size:18px;max-width:66ch">Nanofat is the patient's own fat, broken up until it passes through a 27-gauge needle. The fat cells die, but the stromal cells survive, including stem cells. It is used to improve skin, not to replace volume.</p>
+  <div class="two" style="margin-top:24px"><div><svg viewBox="0 0 520 330" role="img" aria-label="Section through the lower lid and cheek. Nanofat is placed in or just under the skin, microfat under the muscle, and larger fat deep on the bone."><rect x="0" y="0" width="520" height="330" rx="4" fill="var(--box)"/><rect y="40" width="520" height="42" fill="#f0b3a6"/><rect y="82" width="520" height="30" fill="#f7dc9a"/><rect y="112" width="520" height="36" fill="#b5524a"/><rect y="148" width="520" height="112" fill="#f7dc9a"/><rect y="260" width="520" height="44" fill="#e6dcc3"/><text x="12" y="66" font-size="16" font-weight="700" fill="#14161b">Skin</text><text x="12" y="103" font-size="16" font-weight="700" fill="#14161b">Thin fat</text><text x="12" y="136" font-size="16" font-weight="700" fill="#fff">Orbicularis</text><text x="12" y="210" font-size="16" font-weight="700" fill="#14161b">Deep fat</text><text x="12" y="288" font-size="16" font-weight="700" fill="#14161b">Bone</text><circle cx="180" cy="66" r="2.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="189" cy="74" r="2.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="198" cy="82" r="2.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="207" cy="66" r="2.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="216" cy="74" r="2.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="225" cy="82" r="2.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="234" cy="66" r="2.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="243" cy="74" r="2.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="252" cy="82" r="2.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="300" cy="162" r="5.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="313" cy="175" r="5.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="326" cy="162" r="5.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="339" cy="175" r="5.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="352" cy="162" r="5.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="365" cy="175" r="5.5" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="424" cy="226" r="9" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="445" cy="243" r="9" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="466" cy="226" r="9" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><circle cx="487" cy="243" r="9" fill="light-dark(#e2b93b,#c79a22)" stroke="#14161b" stroke-width="1"/><path d="M216 30V60" stroke="#14161b" stroke-width="3"/><text x="216" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Nanofat</text><path d="M332 30V154" stroke="#14161b" stroke-width="3"/><text x="332" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Microfat</text><path d="M455 30V214" stroke="#14161b" stroke-width="3"/><text x="455" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Larger fat</text></svg><p class="note" style="margin-top:8px">Simplified and not to scale. Finer fat goes closer to the surface.</p>
+    <table><thead><tr><th>Type</th><th>Live fat cells</th><th>Main use</th></tr></thead><tbody>
+    <tr><td><b>Larger fat</b> (macrofat)</td><td>Yes</td><td>Large volume, placed deep</td></tr><tr><td><b>Microfat</b></td><td>Yes</td><td>Fine volume, such as a hollow sulcus</td></tr><tr><td><b>Nanofat</b></td><td>None seen</td><td>Skin quality, fine lines, scars, dark lids</td></tr></tbody></table></div>
+  <div><h3>How it is made</h3><ol class="ev" style="margin-top:10px">
+    <li>Harvest fat by low-trauma liposuction through a cannula with small (1 mm) side holes.</li><li>Rinse with saline and strain.</li><li>Pass it about 30 times between two connected syringes, until it turns pale and liquid.</li><li>Filter again through a mesh of about 0.5 mm to remove strands that block the needle.</li><li>Inject small amounts into or just under the skin.</li></ol>
+    <p style="margin-top:12px">The name misleads: the particles are about 0.4 to 0.6 mm, not nanometres. Methods vary widely, so check how each study made its product.</p></div></div>
+  <div class="two" style="margin-top:30px"><div><h3>What the evidence shows</h3><ul class="ev" style="margin-top:10px">
+    <li><b>Scars:</b> in a blinded trial of 50 abdominal wounds, the nanofat side looked better at 6 months. A 2026 review rated the certainty low, and very low for longer-term benefit.</li>
+    <li><b>Dark circles:</b> fat plus nanofat beat platelet-rich plasma in 30 patients. It does not show what nanofat added.</li>
+    <li><b>Tear trough:</b> with blepharoplasty, nanofat did better than granular fat in mild to moderate cases, but not in severe ones.</li>
+    <li><b>Volume around the eye:</b> 34% needed a second operation after nanofat with dense fat, against 13% after SVF-gel, a thicker fat product that keeps the stromal cells.</li>
+    <li>A randomised trial of nanofat with SVF, platelet-rich plasma or laser for dark circles was retracted in 2025. Do not rely on it.</li></ul></div>
+  <div><h3>In oculoplastic practice</h3><ul class="ev" style="margin-top:10px">
+    <li><b>May suit:</b> thin or dark lower lid skin, fine lines, and lid or periocular scars.</li>
+    <li><b>Does not suit:</b> a volume-deficient socket or short fornices. It adds neither useful volume nor lining. No study of nanofat for anophthalmic sockets was found.</li>
+    <li><b>Can be combined:</b> microfat deep for the hollow, nanofat superficially for the skin.</li>
+    <li><b>Expect:</b> bruising and swelling for 1 to 2 weeks. Lumps, undercorrection and more fine wrinkles have been reported.</li>
+    <li><b>Vision:</b> no case of blindness from nanofat was found, but the studies are too small to exclude it. Fat was the commonest cause in a 2015 review of 98 cases of vision loss after filler, so take the same care: low pressure, tiny amounts, a moving tip, and a blunt cannula below the skin.</li></ul></div></div>
+  <details style="margin-top:24px"><summary style="cursor:pointer;font-weight:700;min-height:44px;padding-block:10px">References, from PubMed</summary><ol class="refs"><li>Tonnard 2013, first description, 67 cases. <a href="https://doi.org/10.1097/PRS.0b013e31829fe1b0">10.1097/PRS.0b013e31829fe1b0</a></li><li>Ding 2022, review of preparation and mechanism. <a href="https://doi.org/10.1093/jbcr/irab250">10.1093/jbcr/irab250</a></li><li>Limido 2026, review of definitions. <a href="https://doi.org/10.3390/jcm15239137">10.3390/jcm15239137</a></li><li>Tran 2024, systematic review, 12 studies. <a href="https://doi.org/10.1097/PRS.0000000000010905">10.1097/PRS.0000000000010905</a></li><li>Wongkietkachorn 2026, split-wound randomised trial, 50 patients. <a href="https://doi.org/10.1097/PRS.0000000000012507">10.1097/PRS.0000000000012507</a></li><li>Kuo 2026, systematic review of scars. <a href="https://doi.org/10.2147/TCRM.S646178">10.2147/TCRM.S646178</a></li><li>Kadry 2023, randomised trial for dark circles, 30 patients. <a href="https://doi.org/10.1097/DSS.0000000000003697">10.1097/DSS.0000000000003697</a></li><li>Wang 2026, nanofat or granular fat with blepharoplasty, 87 patients. <a href="https://doi.org/10.1007/s00266-026-06303-2">10.1007/s00266-026-06303-2</a></li><li>Liu 2025, nanofat with blepharoplasty, 183 patients. <a href="https://doi.org/10.1111/jocd.70009">10.1111/jocd.70009</a></li><li>Zhu 2022, SVF-gel or nanofat with fat, 103 patients. <a href="https://doi.org/10.1097/IOP.0000000000002103">10.1097/IOP.0000000000002103</a></li><li>Beleznay 2015, vision loss after fillers. <a href="https://doi.org/10.1097/DSS.0000000000000486">10.1097/DSS.0000000000000486</a></li></ol></details>
+</div></section>
+<section id="quiz"><div class="wrap">
+  <h2>Test yourself</h2>
+  <div class="topics" id="topics" role="group" aria-label="Quiz topic"></div>
+  <div class="two"><div id="qPic"></div><div><p class="note" id="qCount"></p><p id="qStem"></p><div class="opts" id="qOpts"></div><div id="qFb" aria-live="polite"></div></div></div>
+</div></section>
+<section><div class="wrap"><h2>Key terms</h2><dl class="terms">
+  <dt>Yoke muscles</dt><dd>One muscle in each eye that work together to look the same way, such as the left lateral rectus and right medial rectus.</dd>
+  <dt>Hering's law</dt><dd>Yoke muscles receive equal nerve drive. Extra effort sent to a weak muscle also goes to its yoke, which overacts.</dd>
+  <dt>Sherrington's law</dt><dd>When a muscle contracts, its antagonist in the same eye relaxes.</dd>
+  <dt>Secondary deviation</dt><dd>The larger squint seen when the affected eye fixes. It explains why the other eye's field looks enlarged.</dd>
+  <dt>Paresis</dt><dd>A weak muscle. The eye can usually be moved freely with forceps.</dd>
+  <dt>Restriction</dt><dd>Something tethers the eye. Forced duction meets resistance.</dd>
+  <dt>Extorsion</dt><dd>The top of the eye rotates outwards. It is typical of superior oblique palsy.</dd>
+  <dt>Enophthalmos</dt><dd>An eye, or prosthesis, that sits too far back.</dd>
+  <dt>Fornix</dt><dd>The conjunctival recess behind each lid. A prosthesis needs deep fornices to stay in.</dd>
+  <dt>Contracted socket</dt><dd>A socket whose lining has shrunk, so the fornices are short.</dd>
+  <dt>Nanofat</dt><dd>Fat broken up and filtered until it flows through a fine needle. It has no live fat cells but keeps stromal cells.</dd>
+  <dt>Stromal vascular fraction (SVF)</dt><dd>The cells in fat other than fat cells, including stem cells and vessel cells.</dd>
+  <dt>Dermis fat graft</dt><dd>Skin without its epidermis, moved with the fat beneath it. The dermis adds lining and the fat adds volume.</dd>
+</dl></div></section>
+</main>
+<footer><div class="wrap"><p>For education. All charts on this page are constructed and are not patients. Real charts are often less clear, so confirm every reading by examining the patient. Sources for the socket questions are listed on the Socket tab, and those for nanofat below its lesson.</p></div></footer>
+</div>
+<div id="vHess" hidden>
 <header><div class="wrap">
   <div class="bar"><h1>Hess chart reader</h1>
     <div class="tools">
@@ -339,8 +415,8 @@ const D=Math.PI/180,K=150/Math.tan(33*D);
 const xy=(x,y)=>[180+K*Math.tan(x*D)/Math.cos(y*D),180-K*Math.tan(y*D)/Math.cos(x*D)];
 const path=pts=>pts.map((q,i)=>(i?'L':'M')+q.map(n=>n.toFixed(1)).join(' ')).join('');
 const range=[-30,-25,-20,-15,-10,-5,0,5,10,15,20,25,30];
-function draw(e){
-  const a=[...s[e]];[[0,1],[2,3],[4,5]].forEach(([i,j])=>{a[i]??=a[j]??0;a[j]??=a[i]});
+function draw(e,s_=s,hi=[]){
+  const a=[...s_[e]];[[0,1],[2,3],[4,5]].forEach(([i,j])=>{a[i]??=a[j]??0;a[j]??=a[i]});
   const at=(x,y)=>{const u=(x+25)/50,t=(y+25)/50;
     return[x-a[2]*(1-u)+a[3]*u, y+(a[0]*(1-u)+a[1]*u)*t-(a[4]*(1-u)+a[5]*u)*(1-t)].map(v=>Math.max(-42,Math.min(42,v)))};
   const ring=(n,f)=>path([[-1,1],[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]].map(([x,y])=>xy(...f(x*n,y*n))));
@@ -352,7 +428,7 @@ function draw(e){
   <path d="${ring(15,same)+ring(25,same)}" fill="none" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="3 4"/>
   <path d="${ring(25,at)}" fill="var(--k)" fill-opacity=".09" stroke="var(--k)" stroke-width="3" stroke-linejoin="round"/>
   <path d="${ring(15,at)+path([xy(...at(-15,0)),xy(...at(0,0)),xy(...at(15,0))])+path([xy(...at(0,15)),xy(...at(0,0)),xy(...at(0,-15))])}" fill="none" stroke="var(--k)" stroke-width="2.2" stroke-linejoin="round"/>
-  ${pos.map((q,i)=>`<text x="${q[0]}" y="${q[1]}" text-anchor="${q[2]}" font-size="14" font-weight="700" fill="var(--ink)" stroke="var(--box)" stroke-width="4" paint-order="stroke">${M[e][i]}</text>`).join('')}</svg>`;
+  ${pos.map((q,i)=>`<text x="${q[0]}" y="${q[1]}" text-anchor="${q[2]}" font-size="14" font-weight="700" fill="var(--ink)" stroke="var(--box)" stroke-width="4" paint-order="stroke">${M[e][i]}</text>`).join('')}${hi.map(i=>{const[x,y]=xy([-24,24][i%2],[24,0,-24][i>>1]);return`<circle cx="${x}" cy="${y}" r="36" fill="none" stroke="var(--ink)" stroke-width="5"/>`}).join('')}</svg>`;
 }
 const stepper=(id,lab,v,attr)=>`<label for="${id}"><span id="t${id}">${lab}</span><span class="step"><button type="button" data-t="${id}" data-d="-1" aria-label="Lower ${lab}">−</button><input id="${id}" type="number" ${attr} value="${v??''}" placeholder="–"><button type="button" data-t="${id}" data-d="1" aria-label="Raise ${lab}">+</button></span></label>`;
 function build(){
@@ -401,6 +477,93 @@ document.addEventListener('click',async ev=>{
   if(b.id==='swap'){s={...swapState(s),swapped:!s.swapped};build()}
   if(b.id==='copy'){try{await navigator.clipboard.writeText(summary());b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy summary',1800)}
 });
+// ---------- Learn ----------
+// Every chart here is constructed. Written for the left eye; mirror() turns it into the same lesion in the right eye.
+const CH={
+ so:{n:'superior oblique palsy',L:[0,5,0,0,-1,-9],R:[0,-3,0,0,2,9],aL:84,aR:118,ext:8,fd:'free',
+   tell:'would be weakest looking down and in, with extorsion.',why:'The @ eye is weakest looking down and in, which is the superior oblique. The # inferior rectus, its yoke, overacts, and there is extorsion.'},
+ mr:{n:'medial rectus entrapment',L:[0,0,-11,-4,0,0],R:[0,0,8,3,0,0],aL:70,aR:124,ext:0,fd:'tight',
+   tell:'would limit movement outwards and often inwards too, with a tight forced duction.',why:'The @ eye is limited outwards and, less so, inwards. Loss in two opposite directions with a tight forced duction means restriction, as in a medial wall fracture.'},
+ lr:{n:'lateral rectus (VI nerve) palsy',L:[0,0,-10,3,0,0],R:[0,0,9,-2,0,0],aL:76,aR:122,ext:0,fd:'free',
+   tell:'would limit movement outwards only, with a free forced duction.',why:'The @ eye is limited outwards only. Movement inwards is slightly increased and forced duction is free, so this is weakness and not a trapped medial rectus.'},
+ ir:{n:'inferior rectus entrapment',L:[-10,-7,0,0,-4,-1],R:[9,6,0,0,3,1],aL:64,aR:132,ext:0,fd:'tight',
+   tell:'would mainly limit upgaze, with a tight forced duction.',why:'The @ eye mainly fails to look up, and looks down less well too. With a tight forced duction, this fits an inferior rectus tethered in a floor fracture.'},
+ som:{n:'superior oblique palsy plus medial rectus entrapment',L:[0,4,-11,-4,-1,-9],R:[0,-2,8,3,2,8],aL:60,aR:138,ext:8,fd:'tight',
+   tell:'would show a horizontal deficit and a separate downgaze deficit with extorsion.',why:'The @ eye has two separate deficits. Horizontal movement is restricted, and looking down and in is weak with extorsion. One trapped medial rectus does not explain both.'}};
+const mirror=c=>({...c,L:c.R.map((_,i)=>c.R[i^1]),R:c.L.map((_,i)=>c.L[i^1]),aL:c.aR,aR:c.aL});
+const duo=(c,hl=[],hr=[])=>[['L','l','Left eye',c.aL,hl],['R','r','Right eye',c.aR,hr]].map(([e,q,n,a,h])=>`<div class="${q}"><h4>${n}</h4>${draw(e,c,h)}<span>Outer field ${a}%</span></div>`).join('');
+const ST=[['Compare the two fields','The smaller field usually belongs to the affected eye. Here the left field is 84% and the right is 118%, so the left eye is affected.',[],[]],
+ ['Find the biggest inward shift','In the smaller field, look for the point pulled furthest in. Here it is down and to the right, the direction of the left superior oblique.',[5],[]],
+ ['Check the yoke','Look at the same point in the other eye. The right inferior rectus overacts, because both muscles receive the extra effort (Hering\'s law).',[],[5]],
+ ['Look for the knock-on changes','The left inferior oblique, the antagonist, overacts. The right superior rectus then looks weak. These changes build up with time and can make the two fields look alike.',[1],[1]],
+ ['Name the cause, then confirm it','One weak direction with overaction opposite suggests paresis. Loss in two opposite directions suggests restriction. Here it is a left superior oblique palsy: check extorsion with a double Maddox rod and do a head tilt test. Forced duction separates restriction from paresis.',[5],[5]]];
+let step=0;
+function showStep(){
+  $('steps').innerHTML=ST.map((x,i)=>`<li><button type="button" data-step="${i}" aria-expanded="${i===step}">${i+1}. ${x[0]}</button>${i===step?`<p>${x[1]}</p>`:''}</li>`).join('');
+  $('stepPic').innerHTML=duo(CH.so,ST[step][2],ST[step][3]);
+}
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;step=+b.dataset.step;showStep();$('steps').querySelector(`[data-step="${step}"]`).focus()};
+// The first option is the right answer. Options are shuffled when shown.
+const QA={
+ hess:[
+  ['Which muscle is the yoke of the left lateral rectus?',['Right medial rectus','Left medial rectus','Right lateral rectus','Right superior rectus'],'Both turn the eyes to the left. The left medial rectus is its antagonist, not its yoke.'],
+  ['One eye has a weak muscle. Why does the other eye\'s field look too large?',['Its yoke gets the same extra nerve drive','Its own muscles are tethered','Its antagonist is paralysed','The patient is not wearing glasses'],'This is Hering\'s law. The effort needed to move the weak muscle also reaches its healthy yoke, which overacts.'],
+  ['Which test best separates restriction from paresis?',['Forced duction','Head tilt test','Cover test in primary gaze','Double Maddox rod'],'Resistance to moving the eye with forceps means restriction. Add a force generation test to judge how strong the muscle is.'],
+  ['A teenager cannot look up after a blow to the orbit. The eye is white, with nausea and a slow pulse. What is the priority?',['Urgent assessment and early surgery','Repeat the Hess in six weeks','Prisms until movement recovers','Oral steroids and a clinic visit in a month'],'This is a trapdoor fracture until proved otherwise. Trapped muscle can become ischaemic, and the slow pulse is the oculocardiac reflex. The CT can look unimpressive.'],
+  ['Extorsion of 14° in downgaze is measured. What must you exclude?',['Bilateral superior oblique palsy','Unilateral VI nerve palsy','Medial rectus entrapment','Convergence insufficiency'],'Extorsion above about 10° raises suspicion of a bilateral palsy, which one weaker side can mask. Look for a V pattern and hypertropia that reverses with head tilt or gaze.'],
+  ['A medial rectus is trapped in a medial wall fracture. Which movement is usually limited most?',['Abduction','Elevation','Depression','Intorsion'],'The tethered muscle cannot lengthen, so the eye cannot turn out. Adduction can be reduced as well.'],
+  ['In a long-standing muscle palsy, how do the two fields often change?',['They become more alike in size','The affected field disappears','Both become normal','The difference keeps growing'],'This is spread of comitance. It can hide which muscle was weak at first, so old photographs and vertical fusion range help.']],
+ sock:[
+  ['A large implant exposure, with short fornices. Which option replaces both volume and lining?',['Dermis fat graft','Fat injection','Hyaluronic acid filler','A thicker prosthesis'],'The dermis adds lining and the fat adds volume. Injected fat cannot deepen a fornix.'],
+  ['The implant is covered and the fornices are good, but the upper sulcus is hollow. What is the simplest surgical option?',['Fat injection','Dermis fat graft','Implant removal','Mucous membrane graft'],'Only volume is missing. Warn that it may need repeating: in one study about 55% of the fat remained at 6 months.'],
+  ['When placing a dermis fat graft in a socket, which way does the dermis face?',['Forward, towards the prosthesis','Back, towards the orbital apex','Up, towards the orbital roof','It makes no difference'],'The dermis becomes the new lining as conjunctiva grows across it. If reversed, bare fat faces the socket.'],
+  ['Why remove the epidermis with a blade and not with electrocoagulation?',['The graft heals faster with fewer ulcers','It leaves more hair follicles behind','It makes the graft larger','It avoids the need for a conformer'],'In one comparison healing took about 9 weeks with a blade and 22 with electrocoagulation, and ulcers appeared only after electrocoagulation. The blade group did have more granulomas.'],
+  ['Why are the rectus muscles sutured to the edge of the dermis?',['To bring blood supply and movement','To stop hair growth','To shorten the fornices','To hold the prosthesis in place'],'New vessels probably enter from the edge of the graft, and the muscles also let it move.'],
+  ['What is the main concern with a tight purse-string around the graft?',['It may choke the edge and shrink the lining','It dissolves too slowly','It makes the graft grow','It blocks the tear duct'],'This is surgical reasoning, as no study has tested it. Published methods suture all round the graft with the conjunctiva overlapping its edge.'],
+  ['What is the most serious risk of injecting fat around the orbit?',['Blocked artery causing blindness or stroke','A fat cyst','Undercorrection','Bruising'],'It is rare but usually permanent. Use a blunt cannula, small aliquots and low pressure, and protect the only seeing eye.'],
+  ['What special advantage does a dermis fat graft have in a young child?',['It can grow with the child','It never atrophies','It needs no donor site','It makes a prosthesis unnecessary'],'Growth helps the socket expand. Overgrowth is possible and occasionally needs debulking.']],
+ nano:[
+  ['What happens to the mature fat cells when nanofat is made?',['They are destroyed','They multiply','They stay alive and intact','They turn into collagen'],'No viable fat cells were seen in the original study. The stromal cells survive, including stem cells, and are thought to act on the skin.'],
+  ['A socket has lost volume and the upper sulcus is hollow. Why is nanofat alone a poor choice?',['It gives little lasting volume','It is too thick to inject','It is always rejected','It stops the lids closing'],'Volume needs living fat cells. Use microfat if the lining is good, or a dermis fat graft if lining is also needed.'],
+  ['Where is nanofat usually placed?',['In or just under the skin','On the bone','Inside the muscle cone','Under the conjunctiva'],'It treats the skin, so it goes superficially. Fat for volume goes deeper.'],
+  ['How large are nanofat particles?',['About half a millimetre','About 50 nanometres','About 5 micrometres','About 3 millimetres'],'They are about 0.4 to 0.6 mm. The name describes a finely broken-up fat, not a nanoparticle.'],
+  ['Which statement about nanofat for scars is best supported?',['Early results favour it, but certainty is low','It is proven to last for years','It has been shown not to work','It works only in burns'],'Trials found better scars at about 6 months. A 2026 review rated certainty low, and very low for longer-term benefit.'],
+  ['No case of blindness from nanofat was found in the literature search. What should you tell the patient?',['The risk is probably small but cannot be excluded','There is no risk to vision','Blindness happens only with hyaluronic acid','Fine particles cannot enter an artery'],'Absence of reports in small studies does not prove safety. Injected fat is a known cause of blindness, so take the same precautions.']]};
+const TOP={chart:'Name the pattern',hess:'Hess principles',sock:'Socket surgery',nano:'Nanofat'};
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const full=t=>t==='chart'?Object.keys(CH).flatMap(c=>[c+'L',c+'R']):QA[t].map((_,i)=>i);
+let z;
+function newSet(t,ids=full(t)){z={t,deck:mix(ids),i:0,right:0,missed:[]};nextQ()}
+function nextQ(){
+  z.ans=null;
+  if(z.i<z.deck.length){const id=z.deck[z.i];
+    if(z.t==='chart'){const c=id.slice(0,-1),e=id.slice(-1),o=other[e],C=CH[c],nm=(q,x)=>cap(NAME[x])+' '+CH[q].n;
+      z.c=e==='L'?C:mirror(C);z.stem='Which pattern does this chart show?';
+      z.why=C.why.replaceAll('@',NAME[e]).replaceAll('#',NAME[o]);
+      z.opts=mix([[nm(c,e),1,''],[nm(c,o),0,'The smaller field belongs to the affected eye, which is the '+NAME[e]+'.'],
+        ...mix(Object.keys(CH).filter(x=>x!==c)).slice(0,2).map(x=>[nm(x,e),0,cap(CH[x].n)+' '+CH[x].tell])]);
+    }else{const q=QA[z.t][id];z.stem=q[0];z.why=q[2];z.opts=mix(q[1].map((x,i)=>[x,i?0:1,'']))}
+  }
+  showQ();
+}
+function showQ(){
+  const end=z.i>=z.deck.length,done=z.ans!=null,n=z.deck.length;
+  $('topics').innerHTML=Object.entries(TOP).map(([a,b])=>`<button type="button" data-topic="${a}" aria-pressed="${a===z.t}">${b}</button>`).join('');
+  $('qPic').hidden=end||z.t!=='chart';$('qPic').parentNode.style.gridTemplateColumns=$('qPic').hidden?'minmax(0,1fr)':'';
+  if(end){
+    $('qCount').textContent='Set finished';$('qStem').textContent=`You got ${z.right} of ${n} right.`;$('qFb').innerHTML='';
+    $('qOpts').innerHTML=(z.missed.length?`<button type="button" data-again="missed">Repeat the ${z.missed.length} you missed</button>`:'')+'<button type="button" data-again="all">Start the full set again</button>';return}
+  $('qCount').textContent=`Question ${z.i+1} of ${n}. ${z.right} right so far.`;$('qStem').textContent=z.stem;
+  if(z.t==='chart')$('qPic').innerHTML=`<div class="duo">${duo(z.c)}</div><p style="margin-top:10px"><b>Extorsion in downgaze:</b> ${z.c.ext?z.c.ext+'°':'none'}. <b>Forced duction:</b> ${z.c.fd==='tight'?'tight (restricted)':'free'}.</p>`;
+  $('qOpts').innerHTML=z.opts.map((o,i)=>`<button type="button" data-opt="${i}" ${done?'disabled':''} class="${done?o[1]?'ok':i===z.ans?'bad':'':''}">${done&&(o[1]||i===z.ans)?`<b>${o[1]?(i===z.ans?'Correct':'Right answer'):'Your answer'}</b>`:''}${o[0]}</button>`).join('');
+  $('qFb').innerHTML=done?`${z.opts[z.ans][2]?`<p>${z.opts[z.ans][2]}</p>`:''}<p>${z.why}</p><button type="button" id="qNext">${z.i+1<n?'Next question':'See your score'}</button>`:'';
+}
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.topic){newSet(d.topic);$('topics').querySelector('[aria-pressed=true]').focus()}
+  else if(d.opt&&z.ans==null){z.ans=+d.opt;z.opts[z.ans][1]?z.right++:z.missed.push(z.deck[z.i]);showQ();$('qNext').focus({preventScroll:true})}
+  else if(b.id==='qNext'){z.i++;nextQ();$('qOpts').querySelector('button').focus({preventScroll:true})}
+  else if(d.again){newSet(z.t,d.again==='missed'?z.missed:undefined);$('qOpts').querySelector('button').focus({preventScroll:true})}};
+showStep();newSet('chart');
 // ---------- Anophthalmic socket ----------
 const SF=[['age','Patient',[['adult','Adult'],['child','Child']]],
  ['cause','Cause',[['acq','Eye removed or lost'],['cong','Congenital anophthalmia']]],
@@ -477,8 +640,8 @@ $('sReset').onclick=()=>{k={...S0};buildSock()};
 $('sCopy').onclick=async e=>{const a=advise(k),b=e.currentTarget;
   const x=['ANOPHTHALMIC SOCKET SUMMARY',...SF.map(([i,l,o])=>l+': '+o.find(v=>v[0]===k[i])[1]),'','Suggestion: '+a.h+'. '+a.w,...a.p.map((v,i)=>(i+1)+'. '+v),...(a.g==='dfg'?['','Orientation: dermis faces forward to the prosthesis, fat back into the orbit.','Suturing: fix the recti to the dermal edge and lay conjunctiva over it with interrupted sutures. A purse-string is not a described standard step.']:[]),'','Rule-based aid from small, uncontrolled series. No direct comparison of the two grafts was found.','References (PubMed):',...REFS.map(v=>v[0]+', https://doi.org/'+v[1])].join('\n');
   try{await navigator.clipboard.writeText(x);b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy summary',1800)};
-function route(){const q=location.hash==='#socket';$('vSock').hidden=!q;$('vHess').hidden=q;
-  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===(q?'#socket':'#hess')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function route(){const h=({'#hess':'#hess','#socket':'#socket'})[location.hash]||'#learn';$('vSock').hidden=h!=='#socket';$('vHess').hidden=h!=='#hess';$('vLearn').hidden=h!=='#learn';
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
 function start(d){
