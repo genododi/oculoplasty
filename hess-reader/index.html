@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hess chart reader</title>
-<meta name="claude:search" content="An interactive Hess chart reader for orbital fracture and strabismus work. Enter each muscle's over- or underaction, see both eyes' fields drawn, swap the eyes to test for a labelling error, and check whether the chart fits the fracture. Shows next steps after an orbital implant and copies a text summary. Left eye on red, right eye on blue.">
+<meta name="claude:search" content="A clinical tool with two sections. The Hess chart reader redraws both eyes from muscle values, names the likely pattern and checks it against an orbital fracture. The socket section takes findings from an anophthalmic socket and suggests dermis fat graft or fat injection, with a labelled diagram and cited evidence. Both copy a text summary.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--ink:light-dark(#14161b,#eef0f4);--soft:light-dark(#50545e,#b3b8c4);--line:light-dark(#c9ccd3,#3b404b);
@@ -61,9 +61,32 @@ footer{padding-block:28px 48px;color:var(--soft);font-size:14px}
 footer p{max-width:80ch;margin-bottom:8px}
 @media(max-width:700px){.eyes,.two{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:repeat(2,minmax(0,1fr))}.tools,.tools label{width:100%}.tools button{flex:1}}
 @media(max-width:420px){.form{grid-template-columns:minmax(0,1fr)}.time{font-size:14px}#fit li{grid-template-columns:minmax(0,1fr);gap:2px}}
+[hidden]{display:none!important}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:760px;margin-top:20px}
+.pics figure{margin:0}.pics svg{display:block;width:100%;height:auto}.pics figcaption{margin-top:6px}
+#purse{background:light-dark(#dfeaf6,#122338)}
+@media(max-width:560px){.pics{grid-template-columns:minmax(0,1fr)}}
+nav{background:var(--key)}nav .wrap{display:flex;gap:4px;padding-inline:12px}
+nav a{color:var(--on);text-decoration:none;font-weight:700;padding:12px 14px;min-height:48px;border-bottom:4px solid transparent}
+nav a[aria-current=page]{border-color:currentColor}
+.sock{background:light-dark(#f4dfd3,#2c1c16)}
+.sock svg{display:block;width:100%;height:auto}
+#sWhy{font-size:18px;max-width:62ch}
+.sock ol,.sock ul{padding-inline-start:1.2em;display:grid;gap:9px;margin-top:16px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.vs>div{padding:24px 20px;background:light-dark(#fbdcdc,#3a1519)}.vs>div+div{background:light-dark(#fbe9b6,#3a2e0c)}
+.vs ul{padding-inline-start:1.2em;display:grid;gap:8px;margin-top:10px}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.bars i{display:block;font-style:normal;font-weight:700;background:light-dark(#e2b93b,#c79a22);color:#14161b;padding:6px 10px;border-radius:0 4px 4px 0;white-space:nowrap}
+.refs{padding-inline-start:1.6em;display:grid;gap:6px;font-size:15px}.refs a,.ev a{color:var(--rk)}
+.ev{padding-inline-start:1.2em;display:grid;gap:10px;max-width:72ch}
+@media(max-width:700px){.vs{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:110px minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<nav aria-label="Sections"><div class="wrap"><a href="#hess">Hess chart</a><a href="#socket">Anophthalmic socket</a></div></nav>
+<div id="vHess">
 <header><div class="wrap">
   <div class="bar"><h1>Hess chart reader</h1>
     <div class="tools">
@@ -112,6 +135,70 @@ footer p{max-width:80ch;margin-bottom:8px}
   <p>The plots are redrawn from the muscle values and are schematic. The example charts are constructed and are not patients.</p>
   <p>Do not add patient identifiers. Entries stay in this browser.</p>
 </div></footer>
+</div>
+
+<div id="vSock" hidden>
+<header><div class="wrap">
+  <div class="bar"><h1>Anophthalmic socket: dermis fat graft or fat injection</h1>
+    <div class="tools"><button id="sReset" type="button">Reset</button><button id="sCopy" type="button" style="background:var(--key);color:var(--on)">Copy summary</button></div></div>
+  <div class="form" id="sForm" style="margin:0"></div>
+  <p class="note">The starting settings are an example, not a patient.</p>
+</div></header>
+<main>
+<section class="sock"><div class="wrap two">
+  <div><div id="sPic"></div><p class="note" style="margin-top:8px">Side view, front of the face on the left. Schematic, not to scale.</p></div>
+  <div><h2 id="sHead" aria-live="polite" style="font-size:clamp(28px,4vw,42px)"></h2><p id="sWhy"></p><ol id="sPlan"></ol></div>
+</div></section>
+<div class="alert"><div class="wrap"><h3>Protect the other eye</h3>
+  <p>In a review of 98 cases of vision loss after facial filler, fat was the most common cause, and some patients also had strokes. For fat injection, use a blunt cannula, small aliquots and low pressure, and inject only while withdrawing. Include this risk in the consent.</p></div></div>
+<div class="vs">
+  <div><h2>Dermis fat graft</h2><p>Adds volume <b>and</b> surface lining.</p><ul>
+    <li>For exposed or extruded implants, contracted sockets and congenital anophthalmia.</li>
+    <li>Prosthesis retention rose from 79% to 89% in 62 patients, with graft necrosis in 17.7%.</li>
+    <li>Watch for ulceration, granuloma, cysts, hair, keratin and atrophy.</li>
+    <li>Open surgery, with a donor site scar.</li></ul></div>
+  <div><h2>Fat injection</h2><p>Adds volume only.</p><ul>
+    <li>For a hollow socket with healthy lining and good fornices.</li>
+    <li>Typically gains about 2 mm with 3 to 4 mL of fat.</li>
+    <li>Watch for undercorrection, fat cysts and injection into muscle.</li>
+    <li>Minimally invasive and repeatable.</li></ul></div>
+</div>
+<section id="purse"><div class="wrap">
+  <h2>Purse-string suture in a dermis fat graft</h2>
+  <p style="font-size:18px;max-width:68ch;margin-top:8px">Not a described standard step. Suture all round the graft with the conjunctiva overlapping its edge, and avoid a tight purse-string around the graft or the conjunctiva.</p>
+  <div class="pics"><figure><svg viewBox="0 0 320 310" role="img" aria-label="Front view of the socket. The rectus muscles attach at four points, the conjunctiva overlaps the graft edge and is held by interrupted sutures, and a small centre of dermis is bare."><circle cx="160" cy="160" r="112" fill="light-dark(#f0b3a6,#8a4a3f)" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><circle cx="160" cy="160" r="72" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 5"/><circle cx="160" cy="160" r="50" fill="light-dark(#fff3e6,#e9cdb4)"/><path d="M268.0 160.0L236.0 160.0" stroke="light-dark(#b0101e,#ff8a8e)" stroke-width="13"/><path d="M160.0 268.0L160.0 236.0" stroke="light-dark(#b0101e,#ff8a8e)" stroke-width="13"/><path d="M52.0 160.0L84.0 160.0" stroke="light-dark(#b0101e,#ff8a8e)" stroke-width="13"/><path d="M160.0 52.0L160.0 84.0" stroke="light-dark(#b0101e,#ff8a8e)" stroke-width="13"/><path d="M200.6 170.9L218.0 175.5" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M189.7 189.7L202.4 202.4" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M170.9 200.6L175.5 218.0" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M149.1 200.6L144.5 218.0" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M130.3 189.7L117.6 202.4" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M119.4 170.9L102.0 175.5" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M119.4 149.1L102.0 144.5" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M130.3 130.3L117.6 117.6" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M149.1 119.4L144.5 102.0" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M170.9 119.4L175.5 102.0" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M189.7 130.3L202.4 117.6" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><path d="M200.6 149.1L218.0 144.5" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><text x="160" y="165" text-anchor="middle" font-size="16" font-weight="700" fill="#14161b">Dermis</text><text x="6" y="20" text-anchor="start" font-size="16" font-weight="700" fill="var(--ink)">Rectus muscle</text><path d="M70 28L150 62" stroke="var(--ink)" stroke-width="1.5"/><text x="314" y="20" text-anchor="end" font-size="16" font-weight="700" fill="var(--ink)">Graft edge</text><path d="M272 28L214 108" stroke="var(--ink)" stroke-width="1.5"/><text x="160" y="300" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Interrupted sutures</text><path d="M160 284L150 214" stroke="var(--ink)" stroke-width="1.5"/></svg><figcaption><b>Published method.</b> Conjunctiva laid over the graft edge, centre left bare.</figcaption></figure>
+  <figure><svg viewBox="0 0 320 310" role="img" aria-label="Front view of the socket with a tight purse-string. One circular suture gathers the graft into folds and pulls the lining inwards."><circle cx="160" cy="160" r="112" fill="light-dark(#f0b3a6,#8a4a3f)" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M268.0 160.0L198.0 160.0" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M253.5 214.0L192.9 179.0" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M214.0 253.5L179.0 192.9" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M160.0 268.0L160.0 198.0" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M106.0 253.5L141.0 192.9" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M66.5 214.0L127.1 179.0" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M52.0 160.0L122.0 160.0" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M66.5 106.0L127.1 141.0" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M106.0 66.5L141.0 127.1" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M160.0 52.0L160.0 122.0" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M214.0 66.5L179.0 127.1" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><path d="M253.5 106.0L192.9 141.0" stroke="light-dark(#8a4a3f,#f0b3a6)" stroke-width="3"/><circle cx="160" cy="160" r="24" fill="light-dark(#fff3e6,#e9cdb4)"/><circle cx="160" cy="160" r="38" fill="none" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-dasharray="11 7"/><path d="M194 178L226 200M190 186L214 218" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="4" stroke-linecap="round"/><text x="6" y="20" text-anchor="start" font-size="16" font-weight="700" fill="var(--ink)">Lining drawn in</text><path d="M70 28L112 82" stroke="var(--ink)" stroke-width="1.5"/><text x="160" y="300" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">One tight circular suture</text><path d="M170 284L172 200" stroke="var(--ink)" stroke-width="1.5"/></svg><figcaption><b>Tight purse-string.</b> Gathers the graft and pulls in the lining the graft was meant to add.</figcaption></figure></div>
+  <div class="two" style="margin-top:24px">
+  <div><h3>What published methods describe</h3><ul class="ev" style="margin-top:10px">
+    <li>A graft about 20 to 25 mm across and 20 mm thick. Oversized grafts risk central necrosis.</li>
+    <li>Epidermis removed with a blade. Electrocoagulation slowed healing from about 9 to 22 weeks, with ulcers in 9 of 14 grafts against none of 13.</li>
+    <li>Recti sutured to the dermal edge in the four quadrants where possible, because new vessels probably enter from the edge.</li>
+    <li>Conjunctiva and Tenon's capsule fixed over the dermis all round. One series left only 3 to 4 mm bare; another report overlapped the edge by 2 mm with interrupted 6-0 absorbable sutures.</li>
+    <li>Conformer, and often a temporary tarsorrhaphy. Donor site closed in layers.</li></ul></div>
+  <div><h3>If you are considering a purse-string</h3><ul class="ev" style="margin-top:10px">
+    <li><b>Around the dermis:</b> may squeeze the edge where the blood supply enters, and makes the new lining smaller.</li>
+    <li><b>In the conjunctiva:</b> a loose gathering stitch could speed cover, but costs fornix depth. Avoid it in a contracted socket, and do not bury epithelium, which can form a cyst.</li>
+    <li><b>To dome the front of the graft:</b> a domed graft gave deeper fornices in 18 patients. The abstract does not say how the dome was made, so check the paper first.</li>
+    <li><b>At the donor site:</b> possible for a round wound, but a trial of small skin wounds on the trunk and limbs found no better scar than leaving them to heal. Layered closure suits this deeper defect.</li></ul>
+    <p class="note" style="margin-top:12px">The warnings about the dermis and conjunctiva are surgical reasoning. No study found has tested a purse-string in this operation.</p></div></div>
+</div></section>
+<section><div class="wrap two">
+  <div><h2>Injected fat fades</h2><p>Mean volume remaining, 18 treatments in and around the orbit:</p>
+    <div class="bars"><div><span>Injected</span><i style="width:100%">100%</i></div><div><span>1 month</span><i style="width:70%">70%</i></div><div><span>6 months</span><i style="width:55%">55%</i></div></div>
+    <p style="margin-top:16px">In a separate series of 10 patients, 6 had improved at 1 year and 2 kept the correction at 5 years.</p></div>
+  <div><h2>How strong is the evidence?</h2><ul class="ev">
+    <li>No study found compares the two directly. Most are small, uncontrolled series, so the choice rests on indication.</li>
+    <li>Complications of dermis fat graft were common (58.8% of 34 patients) but usually mild.</li>
+    <li>With a mucous membrane graft at the same operation, success was 25%, against 73.3% for dermis fat graft alone. Those were probably the worse sockets.</li>
+    <li>In children a dermis fat graft can grow. Overgrowth occasionally needs debulking.</li>
+    <li>After radiotherapy, fat survival was no different in one small study, and three irradiated sockets softened enough to fit a prosthesis.</li></ul></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <h3 style="color:var(--ink);margin-bottom:8px">References, from PubMed</h3><ol class="refs" id="sRefs"></ol>
+  <p style="margin-top:16px">For clinicians. The suggestions are simple rules drawn from these papers, mostly read as abstracts, and from general practice. This is not a validated decision tool. Do not add patient identifiers. Entries stay in this browser.</p>
+</div></footer>
+</div>
 
 <script>
 {
@@ -288,13 +375,97 @@ document.addEventListener('click',async ev=>{
   if(b.id==='swap'){s={...swapState(s),swapped:!s.swapped};build()}
   if(b.id==='copy'){try{await navigator.clipboard.writeText(summary());b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy summary',1800)}
 });
+// ---------- Anophthalmic socket ----------
+const SF=[['age','Patient',[['adult','Adult'],['child','Child']]],
+ ['cause','Cause',[['acq','Eye removed or lost'],['cong','Congenital anophthalmia']]],
+ ['imp','Implant',[['ok','In place and covered'],['bad','Exposed or extruded'],['none','None'],['dfg','Earlier dermis fat graft, now shrunken']]],
+ ['forn','Fornices and lining',[['good','Good, prosthesis stays in'],['short','Short or scarred'],['severe','Severely contracted']]],
+ ['inf','Active infection',[['no','No'],['yes','Yes']]],
+ ['enoS','Enophthalmos or hollow sulcus',[['none','None or slight'],['mild','Up to 3 mm, or hollow sulcus'],['big','More than 3 mm']]],
+ ['rt','Previous radiotherapy',[['no','No'],['yes','Yes']]],
+ ['smoke','Smoker',[['no','No'],['yes','Yes']]],
+ ['fell','Other eye',[['yes','Sees well'],['no','Poor vision']]]];
+const S0={age:'adult',cause:'acq',imp:'ok',forn:'good',inf:'no',enoS:'mild',rt:'no',smoke:'no',fell:'yes'};
+let k={...S0};
+function advise(k){
+  const p=[];let g,h,w;
+  const contracted=k.forn!=='good';
+  if(k.inf==='yes')p.push('Control the infection before placing any graft.');
+  if(k.imp==='bad'){g='dfg';h='Remove the implant, then dermis fat graft';w='The socket has lost both volume and cover. A dermis fat graft replaces both.';
+    p.push('A small exposure may need only a patch graft. Reserve removal for large, infected or extruding implants.');
+  }else if(k.cause==='cong'&&k.age==='child'){g='dfg';h='Expand the socket first, then dermis fat graft';w='The lids, fornices and bone all need to grow. A dermis fat graft adds lining and can enlarge with the child.';
+    p.push('Start conformers or expanders as early as possible after birth, and graft once the lids and socket have been expanded.','Review growth regularly, because overgrowth occasionally needs debulking.');
+  }else if(contracted){g='dfg';h=k.forn==='severe'?'Dermis fat graft with mucosal graft, usually staged':'Dermis fat graft';w='The socket is short of lining. Injected fat adds volume but cannot deepen a fornix.';
+    if(k.forn==='severe')p.push('Warn that more than one operation is likely. Success was low when both grafts were done together.');
+    else p.push('Add a mucosal graft if the fornices are still short.');
+    if(k.imp==='ok')p.push('With a sound implant in place, lining surgery such as a mucosal graft may be enough without replacing volume.');
+    if(k.rt==='yes')p.push('Consider fat injection first to soften irradiated tissue, then reassess the lining.');
+  }else if(k.imp==='none'){g='dfg';h=k.age==='child'?'Dermis fat graft':'Secondary implant or dermis fat graft';w='Injection alone rarely replaces the volume of a whole globe.'+(k.age==='child'?' In a child, a dermis fat graft can also grow.':' Fat injection can refine the result later.');
+    p.push('Reassess the superior sulcus and enophthalmos after healing, before any top-up.');
+  }else if(k.enoS==='none'){g='no';h='No volume surgery on these findings';w='The lining is sound and there is little volume loss.';
+    p.push('Ask the ocularist to review the prosthesis fit first.');
+  }else{g='fat';h=k.imp==='dfg'?'Top up with fat injection':'Fat injection';w='The lining is healthy and only volume is missing, so open surgery adds little.';
+    p.push('Ask the ocularist to review the prosthesis before and after, as its thickness may need to change.','Warn that some fat is lost and a repeat may be needed.');
+    if(k.enoS==='big')p.push('More than 3 mm is beyond the usual gain of one session. Plan repeat sessions, or consider a larger or additional implant.');
+    if(k.age==='child')p.push('The fat injection series found were mainly in adults, so evidence in children is limited.');
+  }
+  if(k.rt==='yes'&&g==='dfg')p.push('Irradiated tissue has a poorer blood supply, so warn of a higher risk of graft failure.');
+  if(k.rt==='yes'&&g==='fat')p.push('Previous radiotherapy is not a reason to avoid fat injection.');
+  if(k.smoke==='yes'&&g!=='no')p.push('Advise stopping smoking before and after surgery, as it impairs graft survival.');
+  if(k.fell==='no'&&g!=='no')p.push('The other eye already sees poorly, so discuss carefully any risk to it, however small.'+(g==='fat'?' This may favour an option other than injection.':''));
+  return{g,h,w,p};
+}
+const REFS=[['Galindo-Ferreiro 2018','10.5935/0004-2749.20180073','62 dermis fat grafts'],['Hardy 2007','10.1097/IOP.0b013e31815928f8','micro-fat grafting, 14 orbits'],['Ginguerra-Nascimento 2026','10.5935/0004-2749.2026-0041','fat transfer, 13 sockets'],['Murta 2024','10.1097/IOP.0000000000002504','fat survival'],['Jovanovic 2020','10.1097/IOP.0000000000001610','dermis fat graft review and 34 cases'],['Aryasit 2015','10.2147/OPTH.S77948','41 dermis fat grafts'],['Fox 2019','10.1007/s00266-018-1205-z','orbital fat injection to 5 years'],['Quaranta-Leoni 2016','10.1097/IOP.0000000000000471','dermis fat graft in 22 children'],['Tarantini 2008','10.1080/01676830802345125','primary dermis fat graft in children'],['Klinger 2018','10.1080/01676830.2017.1423358','fat grafting in irradiated sockets'],['Beleznay 2015','10.1097/DSS.0000000000000486','vision loss after fillers'],['Diab 2020','10.2147/OPTH.S267085','epidermis removal and graft suturing, 27 grafts'],['Kuzmanović Elabjer 2018','10.1155/2018/8954193','2 mm conjunctival overlap, 2 patients'],['Migliori 1991','10.1097/00002341-199103000-00003','domed dermis fat graft, 18 patients'],['Joo 2015','10.1001/jamadermatol.2014.2313','randomised trial of purse-string for skin wounds']];
+function sockDraw(k,g){
+  const fat='light-dark(#e2b93b,#d6a92f)',ink='var(--ink)',tx=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="18" font-weight="700" fill="${ink}">${s}</text>`;
+  const line=(x,y,X,Y)=>`<path d="M${x} ${y}L${X} ${Y}" stroke="${ink}" stroke-width="1.5"/>`;
+  const imp=k.imp==='ok'&&g!=='dfg'||k.imp==='ok'&&k.forn!=='good';
+  const drops=[[352,120],[378,150],[392,182],[376,214],[350,240],[318,258],[284,264],[420,168],[416,202],[320,102]];
+  return`<svg viewBox="0 0 600 380" role="img" aria-label="Side view of the socket. ${g==='dfg'?'A dermis fat graft fills the orbit, with its dermis facing the prosthesis.':g==='fat'?'Droplets of injected fat lie behind the implant or earlier graft.':'The socket with prosthesis and implant.'}">
+  <path d="M130 52Q330 60 560 176Q572 184 560 192Q330 310 130 322Z" fill="light-dark(#e9b9a4,#5d3a2d)" stroke="light-dark(#6b5a48,#d8cdb4)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M130 52Q92 96 100 160Q128 150 142 118Z" fill="light-dark(#d08f77,#8a5743)"/><path d="M130 322Q92 278 100 208Q128 220 142 254Z" fill="light-dark(#d08f77,#8a5743)"/>
+  <path d="M168 104Q112 184 168 264Q150 184 168 104Z" fill="light-dark(#fff,#e8eef5)" stroke="light-dark(#0b4a94,#0b2f5c)" stroke-width="4" stroke-linejoin="round"/>
+  ${imp?'<circle cx="258" cy="184" r="62" fill="light-dark(#cfe0f2,#33567d)" stroke="light-dark(#0b4a94,#8fc1ff)" stroke-width="3"/>':''}
+  ${g==='fat'&&k.imp==='dfg'?`<path d="M184 122Q168 184 184 246Q300 240 304 184Q300 128 184 122Z" fill="${fat}" opacity=".55"/>`:''}
+  ${g==='dfg'&&!imp?`<path d="M186 104Q164 184 186 264Q390 272 398 184Q390 96 186 104Z" fill="${fat}"/><path d="M186 104Q164 184 186 264" fill="none" stroke="light-dark(#b0101e,#ff8a8e)" stroke-width="12" stroke-linecap="round"/>`:''}
+  ${g==='dfg'&&imp?'<path d="M176 92Q162 104 176 120M176 248Q162 264 176 276" fill="none" stroke="light-dark(#b0101e,#ff8a8e)" stroke-width="12" stroke-linecap="round"/>':''}
+  ${g==='fat'?drops.map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="14" fill="${fat}"/>`).join('')+`<path d="M60 338L300 270" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>`+tx(56,366,'Blunt cannula','start'):''}
+  ${tx(20,34,'Prosthesis','start')+line(80,42,148,128)}
+  ${imp?tx(258,190,'Implant'):''}
+  ${g==='fat'?tx(470,70,'Injected fat')+line(452,78,392,140):''}${g==='fat'&&k.imp==='dfg'?tx(240,190,'Old graft'):''}
+  ${g==='dfg'&&!imp?tx(300,190,'Fat').replace(ink,'#14161b')+tx(300,34,'Dermis')+line(280,42,190,112):''}${g==='dfg'&&imp?tx(300,34,'New lining')+line(270,42,180,98):''}
+  </svg>`;
+}
+function showSock(){
+  const a=advise(k);
+  $('sHead').textContent=a.h;$('sWhy').textContent=a.w;$('sPlan').innerHTML=a.p.map(x=>`<li>${x}</li>`).join('');$('sPic').innerHTML=sockDraw(k,a.g);
+  try{localStorage.setItem('socket-reader-1',JSON.stringify(k))}catch{}
+}
+function buildSock(){
+  $('sForm').innerHTML=SF.map(([i,l,o])=>`<label for="${i}">${l}<select id="${i}" data-s>${o.map(([v,x])=>`<option value="${v}">${x}</option>`).join('')}</select></label>`).join('');
+  SF.forEach(([i])=>$(i).value=k[i]);showSock();
+}
+$('sRefs').innerHTML=REFS.map(([a,d,n])=>`<li>${a}, ${n}. <a href="https://doi.org/${d}">${d}</a></li>`).join('');
+$('sForm').addEventListener('input',e=>{k[e.target.id]=e.target.value;showSock()});
+$('sReset').onclick=()=>{k={...S0};buildSock()};
+$('sCopy').onclick=async e=>{const a=advise(k),b=e.currentTarget;
+  const x=['ANOPHTHALMIC SOCKET SUMMARY',...SF.map(([i,l,o])=>l+': '+o.find(v=>v[0]===k[i])[1]),'','Suggestion: '+a.h+'. '+a.w,...a.p.map((v,i)=>(i+1)+'. '+v),...(a.g==='dfg'?['','Suturing: fix the recti to the dermal edge and lay conjunctiva over it with interrupted sutures. A purse-string is not a described standard step.']:[]),'','Rule-based aid from small, uncontrolled series. No direct comparison of the two grafts was found.','References (PubMed):',...REFS.map(v=>v[0]+', https://doi.org/'+v[1])].join('\n');
+  try{await navigator.clipboard.writeText(x);b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy summary',1800)};
+function route(){const q=location.hash==='#socket';$('vSock').hidden=!q;$('vHess').hidden=q;
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===(q?'#socket':'#hess')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+
 function start(d){
+  let kk=d?._socket;try{kk??=JSON.parse(localStorage.getItem('socket-reader-1'))}catch{}
+  if(kk)SF.forEach(([i,,o])=>{if(o.some(v=>v[0]===kk[i]))k[i]=kk[i]});
+  buildSock();
+  if(d)delete d._socket;
   try{d=d?.key?d:JSON.parse(localStorage.getItem(KEY))}catch{}
   if(d&&P[d.key]&&d.L?.length===6&&d.R?.length===6)s={...make(d.key),...d};
   build();
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>s);
+hot?.snapshot?.(()=>({...s,_socket:k}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
