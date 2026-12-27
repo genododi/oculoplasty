@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hess chart reader</title>
-<meta name="claude:search" content="A teaching tool with four sections. The Learn tab has a guided chart-reading lesson, quizzes with explained answers and key terms. The Hess chart reader redraws both eyes from muscle values, names the likely pattern and checks it against an orbital fracture. The socket section takes findings from an anophthalmic socket and suggests dermis fat graft or fat injection, with a labelled diagram and cited evidence. Both copy a text summary. The DCR section compares four incision positions on a diagram, with placement steps and cited evidence.">
+<meta name="claude:search" content="A teaching tool with four sections. The Learn tab has a guided chart-reading lesson, quizzes with explained answers and key terms. The Hess chart reader redraws both eyes from muscle values, names the likely pattern and checks it against an orbital fracture. The socket section takes findings from an anophthalmic socket and suggests dermis fat graft or fat injection, with a labelled diagram and cited evidence. Both copy a text summary. The DCR section compares four incision positions on a diagram, with a view for an epicanthal fold, with placement steps and cited evidence.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--ink:light-dark(#14161b,#eef0f4);--soft:light-dark(#50545e,#b3b8c4);--line:light-dark(#c9ccd3,#3b404b);
@@ -328,9 +328,22 @@ nav a[aria-current=page]{border-color:currentColor}
 <div id="vDcr" hidden>
 <main><section style="padding-top:26px"><div class="wrap">
   <h1>DCR: where to place the incision</h1>
-  <p style="max-width:70ch;margin-top:8px">Choose an incision to see where it goes and what it costs. For most adults having an external DCR, start with the tear trough incision.</p>
-  <div class="topics" id="dPick" role="group" aria-label="Incision" style="margin-block:18px 22px"></div>
+  <p style="max-width:70ch;margin-top:8px">Choose an incision to see where it goes and what it costs. For most adults having an external DCR, start with the tear trough incision. If the patient has a prominent epicanthal fold, turn on the fold view, because the best position changes.</p>
+  <div class="topics" id="dPick" role="group" aria-label="Incision" style="margin-block:18px 12px"></div>
+  <button type="button" id="dFold" aria-pressed="false" style="margin-bottom:22px">Show epicanthal fold</button>
   <div class="two"><div id="dPic"></div><div id="dInfo" aria-live="polite"></div></div>
+  <div class="two" id="dPlan" hidden style="margin-top:36px"><div><h2>Placing the incision clear of the fold</h2><ol class="ev">
+    <li><b>Find the true canthus.</b> The fold hides it, so draw the skin gently towards the nose. Measuring from the visible corner misplaces the cut.</li>
+    <li><b>Feel for the tendon and lacrimal crest.</b> The crest can be hard to feel when the nasal bridge is flat.</li>
+    <li><b>Mark before injecting,</b> with the skin relaxed. Start below the lower end of the fold and follow a lid wrinkle or relaxed skin line.</li>
+    <li><b>Need more room?</b> Extend outwards, never upwards or into the fold.</li>
+    <li><b>Undermine towards the nose</b> beneath the orbicularis to reach the crest, then close in layers without tension.</li></ol></div>
+  <div><h2>Before you decide</h2><ul class="ev">
+    <li><b>Endonasal DCR</b> avoids the problem, because there is no skin cut.</li>
+    <li><b>Patient wants the fold corrected:</b> plan the epicanthoplasty and DCR incisions together.</li>
+    <li><b>Fold rising from the lower lid, with ptosis and narrow lid openings:</b> consider blepharophimosis syndrome (BPES), and plan around the later lid surgery.</li>
+    <li><b>Lax lower lid:</b> the punctum may turn out, so endonasal DCR is the better choice.</li></ul>
+    <p style="margin-top:16px;max-width:62ch">No trial comparing incisions in patients with prominent folds was found. These steps are surgical reasoning.</p></div></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap two">
   <div><h2>Placing a tear trough incision</h2><ol class="ev">
@@ -341,6 +354,7 @@ nav a[aria-current=page]{border-color:currentColor}
     <li><b>Spread the orbicularis</b> along its fibres down to bone. Cut the periosteum just in front of the crest.</li>
     <li><b>Close in layers</b> without tension. Suturing the periosteum and lacrimal diaphragm gave less scarring in one study.</li></ol></div>
   <div><h2>When to change the plan</h2><ul class="ev">
+    <li><b>Prominent epicanthal fold:</b> use a lower lid incision clear of the fold. The fold view above shows where.</li>
     <li><b>Lax lower lid:</b> avoid the lower lid skin incision, because the punctum may turn out.</li>
     <li><b>Young patient, darker skin or keloids:</b> consider endonasal DCR, which leaves no skin scar.</li>
     <li><b>Acute dacryocystitis:</b> settle the infection first, and do not cut through inflamed skin.</li>
@@ -587,6 +601,7 @@ QA.dcr=[
   ['Why mark the skin before injecting local anaesthetic?',['The swelling hides the crease','The ink sterilises the skin','The sac moves upwards','It prevents bleeding'],'Once the tissue swells, the tear trough is hard to see and the line can be misplaced.'],
   ['An elderly patient has a lax lower lid. Which incision is best avoided?',['Lower lid skin incision','Tear trough','Side of the nose','Endonasal route'],'In one series, 3 of 25 patients had mild punctal ectropion, all of them elderly.'],
   ['The eye does not close fully two weeks after an external DCR. What is the most likely cause?',['Small facial nerve branches were injured','The sac was removed','The levator was cut','The stent is too long'],'This was seen in 16 of 215 patients and usually recovered within months. Protect the cornea meanwhile.'],
+  ['The patient has a prominent epicanthal fold. Where should the skin incision for DCR go?',['In the lower lid, clear of the fold','Along the edge of the fold','Straight across the fold','Vertically on the nose beside the fold'],'A scar on or beside the fold can contract, deepen it or form a web. An endonasal DCR avoids a skin cut altogether.'],
   ['A firm mass sits above the tendon, with bloody tears. What comes next?',['Imaging and biopsy','Routine external DCR','Probing and syringing only','A larger incision'],'These signs suggest a lacrimal sac tumour. A routine DCR could spread it.']];
 const TOP={chart:'Name the pattern',hess:'Hess principles',sock:'Socket surgery',nano:'Nanofat',dcr:'DCR incision'};
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -723,29 +738,38 @@ const DC={
  nose:{n:'Side of the nose',d:'M151 186V282',at:'A straight vertical cut about 10 mm medial to the canthus, on the flat side of the nose.',good:'Simple, with wide exposure. It lies medial to the usual line of the angular vein.',bad:'The skin is thicker, so the scar shows more. It can form a web if it runs above the tendon.',ev:'In a small comparison, 2 of 8 nasal scars could not be seen, against 10 of 10 lower lid scars.'},
  lid:{n:'Lower lid skin',d:'M263 213Q300 234 351 236',at:'Just below the lashes or in the lid crease, over the medial part of the lower lid.',good:'The least visible skin scar in most comparisons.',bad:'Exposure is tighter. The punctum can turn out if the lid is lax.',ev:'In a randomised study, 5% of these scars were cosmetically significant, against 27.5% across both groups. In another series, 3 of 25 patients, all elderly, had mild punctal ectropion.'},
  conj:{n:'Inside the lid',d:'M256 226Q282 246 322 254',dash:1,at:'Through the conjunctiva of the lower fornix, at its inner end. The dashed line is behind the lid.',good:'No skin scar.',bad:'Exposure is difficult, so be ready to convert.',ev:'Of 25 operations, 6 had to be converted to an external incision.'}};
-const DR=[['Davies 2015','10.1097/IOP.0000000000000302','tear trough, 72 operations'],['Waly 2016','10.4103/0301-4738.182933','randomised, subciliary or vertical, 40 operations. Darker skin scarred more visibly'],['Mjarkesh 2012','10.1016/j.jfo.2011.02.021','lower lid or nasal, 18 patients'],['Akaishi 2011','10.1590/s0004-27492011000400011','lower lid crease, 25 patients'],['Kaynak-Hekimhan 2011','10.1097/IOP.0b013e3181e9a361','transconjunctival, 25 eyes'],['Ekinci 2014','10.2147/OPTH.S57382','W-shaped scars were less visible than straight ones, 16 patients'],['Wadwekar 2019','10.1016/j.sjopt.2019.01.009','W-shaped scars were more visible than curved ones, 64 patients'],['Ciftci 2010','10.1097/IOP.0b013e3181bb5942','suturing the periosteum and lacrimal diaphragm, 366 patients'],['Vagefi 2009','10.1016/j.ophtha.2008.09.050','weak eyelid closure after external DCR, 215 patients']];
-let dc='tear';
+const DR=[['Davies 2015','10.1097/IOP.0000000000000302','tear trough, 72 operations'],['Waly 2016','10.4103/0301-4738.182933','randomised, subciliary or vertical, 40 operations. Darker skin scarred more visibly'],['Mjarkesh 2012','10.1016/j.jfo.2011.02.021','lower lid or nasal, 18 patients'],['Akaishi 2011','10.1590/s0004-27492011000400011','lower lid crease, 25 patients'],['Kaynak-Hekimhan 2011','10.1097/IOP.0b013e3181e9a361','transconjunctival, 25 eyes'],['Ekinci 2014','10.2147/OPTH.S57382','W-shaped scars were less visible than straight ones, 16 patients'],['Wadwekar 2019','10.1016/j.sjopt.2019.01.009','W-shaped scars were more visible than curved ones, 64 patients'],['Ciftci 2010','10.1097/IOP.0b013e3181bb5942','suturing the periosteum and lacrimal diaphragm, 366 patients'],['Kim 2005','10.3341/kjo.2005.19.4.243','lower lid incision in Asian patients, 57 eyelids'],['Ng 2015','10.1007/s00417-015-3098-8','V-shaped incision along the lid margins, meeting at the canthus, 61 Asian patients. It scarred less than the usual cut, but results with folds are not given in the abstract'],['Vagefi 2009','10.1016/j.ophtha.2008.09.050','weak eyelid closure after external DCR, 215 patients']];
+// Advice when an epicanthal fold is present: v verdict, d moved incision, at, why, ev
+const DF={
+ lid:{v:'First choice',d:'M276 238Q314 264 372 274',at:'Start below the lower end of the fold. Run down and outwards for 10 to 15 mm in a skin line of the lower lid.',why:'It neither crosses the fold nor runs along it, so the scar should not pull on it.',ev:'In 57 eyelids of 49 Asian patients, lid scars were easily hidden with no major complications, even with epicanthus. There was no comparison group.'},
+ tear:{v:'Only if it starts clear of the fold',d:'M228 250Q248 286 294 320',at:'Start lower than usual, beyond the end of the fold, and stay in the crease.',why:'If the fold runs into the tear trough, move the incision onto the lid.',ev:'No study of this incision in patients with prominent folds was found.'},
+ nose:{v:'Avoid',at:'A vertical cut on the side of the nose, beside the fold.',why:'The skin here is already tight and vertical. The scar can contract, deepen the fold or form a web.',ev:'This is surgical reasoning. No study of this incision in patients with prominent folds was found.'},
+ conj:{v:'Possible, if you know the technique',at:'Through the conjunctiva of the lower fornix, behind the lid.',why:'It leaves the skin beside the fold uncut, but exposure is difficult.',ev:'No study of this route in patients with prominent folds was found. In general, 6 of 25 operations had to be converted to an external incision.'}};
+let dc='tear',fold=false;
 function showDcr(){
-  const x=DC[dc],skin='light-dark(#f7e0d2,#3b2a22)',vein='light-dark(#1f56a8,#8fc1ff)',bone='light-dark(#7a6a4c,#d8cdb4)';
+  const line=a=>fold&&DF[a].d||DC[a].d,x=DC[dc],F=DF[dc],skin='light-dark(#f7e0d2,#3b2a22)',vein='light-dark(#1f56a8,#8fc1ff)',bone='light-dark(#7a6a4c,#d8cdb4)';
   const lab=(a,b,s,t='start',c='var(--ink)')=>`<text x="${a}" y="${b}" font-size="17" font-weight="700" text-anchor="${t}" fill="${c}">${s}</text>`;
   const lead=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="var(--ink)" stroke-width="1.5"/>`;
   $('dPick').innerHTML=Object.entries(DC).map(([a,b])=>`<button type="button" data-dc="${a}" aria-pressed="${a===dc}">${b.n}</button>`).join('');
-  $('dPic').innerHTML=`<svg viewBox="0 0 500 420" role="img" style="display:block;width:100%;height:auto" aria-label="Front view of the patient's left inner canthus with landmarks. Selected incision: ${x.n}. ${x.at}"><rect width="500" height="420" rx="6" fill="${skin}"/>
+  $('dFold').setAttribute('aria-pressed',fold);$('dPlan').hidden=!fold;
+  $('dPic').innerHTML=`<svg viewBox="0 0 500 420" role="img" style="display:block;width:100%;height:auto" aria-label="Front view of the patient's left inner canthus with landmarks. ${fold?'An epicanthal fold covers the inner canthus. ':''}Selected incision: ${x.n}. ${fold?F.v+'. '+F.at:x.at}"><rect width="500" height="420" rx="6" fill="${skin}"/>
    <path d="M0 0H62Q92 150 52 420H0Z" fill="light-dark(#efcdb9,#4d382d)"/>
-   <path d="M228 74Q340 18 474 78" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" opacity=".55"/>
+   <path d="M256 62Q350 22 474 78" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" opacity=".55"/>
    <path d="M235 178Q350 62 470 165Q350 272 235 178Z" fill="light-dark(#fff,#ece8e1)" stroke="var(--ink)" stroke-width="3"/><circle cx="352" cy="166" r="42" fill="#5b3d2a"/><circle cx="352" cy="166" r="17" fill="#111"/><ellipse cx="247" cy="179" rx="8" ry="6" fill="#d98a86"/>
+   ${fold?`<path d="M304 110C266 136 252 178 268 226L232 214C214 180 226 138 304 110Z" fill="${skin}"/><path d="M304 110C266 136 252 178 268 226" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`:''}
    <path d="M200 158Q190 222 226 274Q284 338 372 338Q452 334 500 286" fill="none" stroke="${bone}" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/>
    <ellipse cx="216" cy="198" rx="12" ry="40" fill="light-dark(#e2b93b,#c79a22)" opacity=".55"/>
    <rect x="188" y="171" width="48" height="11" rx="4" fill="light-dark(#fff,#e9e6e0)" stroke="var(--ink)" stroke-width="2"/>
    <path d="M206 420C196 340 170 262 168 180C167 130 178 92 196 52" fill="none" stroke="${vein}" stroke-width="6" stroke-linecap="round" opacity=".85"/>
-   ${Object.entries(DC).filter(([a])=>a!==dc).map(([,b])=>`<path d="${b.d}" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".45" ${b.dash?'stroke-dasharray="7 6"':''}/>`).join('')}
-   <path d="${x.d}" fill="none" stroke="light-dark(#fff,#14161b)" stroke-width="13" stroke-linecap="round"/><path d="${x.d}" fill="none" stroke="var(--lk)" stroke-width="7" stroke-linecap="round" ${x.dash?'stroke-dasharray="12 11"':''}/>
-   ${lead(130,118,198,170)+lab(10,106,'Medial canthal')+lab(10,126,'tendon')+lead(120,345,186,330)+lab(10,352,'Angular vein',undefined,vein)+lab(392,372,'Orbital rim','middle')+lead(392,356,392,340)+lead(262,372,222,274)+lab(222,388,'Lacrimal crest')+lab(18,226,'Nose')}
+   ${Object.entries(DC).filter(([a])=>a!==dc).map(([a,b])=>`<path d="${line(a)}" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".45" ${b.dash?'stroke-dasharray="7 6"':''}/>`).join('')}
+   <path d="${line(dc)}" fill="none" stroke="light-dark(#fff,#14161b)" stroke-width="13" stroke-linecap="round"/><path d="${line(dc)}" fill="none" stroke="var(--lk)" stroke-width="7" stroke-linecap="round" ${x.dash?'stroke-dasharray="12 11"':''}/>
+   ${lead(130,118,198,170)+lab(10,106,'Medial canthal')+lab(10,126,'tendon')+lead(120,345,186,330)+lab(10,352,'Angular vein',undefined,vein)+lab(392,372,'Orbital rim','middle')+lead(392,356,392,340)+lead(262,372,222,274)+lab(222,388,'Lacrimal crest')+lab(18,226,'Nose')+(fold?lab(262,98,'Fold')+lab(128,32,'True canthus')+lead(228,40,235,174)+'<circle cx="235" cy="177" r="5" fill="var(--ink)"/>':'')}
    <path d="M408 404H492M408 398V410M492 398V410" stroke="var(--ink)" stroke-width="2"/>${lab(400,410,'10 mm','end')}</svg>
-   <p class="note" style="margin-top:8px">Patient's left side, seen from the front. The red line is the chosen incision and the thin lines are the others. The yellow area is the lacrimal sac.</p>`;
-  $('dInfo').innerHTML=`<h2>${x.n}</h2><p style="font-size:18px;max-width:62ch">${x.at}</p><h3 style="margin-top:20px">Advantage</h3><p style="max-width:62ch">${x.good}</p><h3 style="margin-top:16px">Drawback</h3><p style="max-width:62ch">${x.bad}</p><h3 style="margin-top:16px">Evidence</h3><p style="max-width:62ch">${x.ev}</p>`;
+   <p class="note" style="margin-top:8px">Patient's left side, seen from the front. The red line is the chosen incision and the thin lines are the others. The yellow area is the lacrimal sac.${fold?' The heavy black or white curve is the edge of the fold, which hides the true canthus.':''}</p>`;
+  $('dInfo').innerHTML=fold?`<h2>${x.n}: ${F.v[0].toLowerCase()+F.v.slice(1)}</h2><p style="font-size:18px;max-width:62ch">${F.at}</p><h3 style="margin-top:20px">Why</h3><p style="max-width:62ch">${F.why}</p><h3 style="margin-top:16px">Evidence</h3><p style="max-width:62ch">${F.ev}</p>`:`<h2>${x.n}</h2><p style="font-size:18px;max-width:62ch">${x.at}</p><h3 style="margin-top:20px">Advantage</h3><p style="max-width:62ch">${x.good}</p><h3 style="margin-top:16px">Drawback</h3><p style="max-width:62ch">${x.bad}</p><h3 style="margin-top:16px">Evidence</h3><p style="max-width:62ch">${x.ev}</p>`;
 }
 $('dPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;dc=b.dataset.dc;showDcr();$('dPick').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+$('dFold').onclick=()=>{fold=!fold;dc=fold?'lid':'tear';showDcr()};
 $('dRefs').innerHTML=DR.map(([a,d,n])=>`<li>${a}, ${n}. <a href="https://doi.org/${d}">${d}</a></li>`).join('');
 showDcr();
 function route(){const h=({'#hess':'#hess','#socket':'#socket','#dcr':'#dcr'})[location.hash]||'#learn';$('vSock').hidden=h!=='#socket';$('vDcr').hidden=h!=='#dcr';$('vHess').hidden=h!=='#hess';$('vLearn').hidden=h!=='#learn';
