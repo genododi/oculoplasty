@@ -108,8 +108,8 @@ footer p{max-width:80ch;margin-bottom:8px}
 </main>
 
 <footer><div class="wrap">
-  <p>For clinicians. This is a rule-based aid and is not a validated diagnostic device. The cut-offs are working rules: 3° for a meaningful underaction, 10 percentage points for a field-size difference, 5° for supportive extorsion. Hess alone cannot reliably separate paresis from restriction.</p>
-  <p>The plots are redrawn from the muscle values and are schematic. The example chart is constructed and is not a patient.</p>
+  <p>For clinicians. This is a rule-based aid and is not a validated diagnostic device. The cut-offs are working rules: 3° for a meaningful underaction, 5° for a second deficit, 10 percentage points for a field-size difference, 5° for supportive extorsion. Hess alone cannot reliably separate paresis from restriction.</p>
+  <p>The plots are redrawn from the muscle values and are schematic. The example charts are constructed and are not patients.</p>
   <p>Do not add patient identifiers. Entries stay in this browser.</p>
 </div></footer>
 
@@ -124,6 +124,10 @@ const NAME={L:'left',R:'right'}, other={L:'R',R:'L'};
 const cap=s=>s[0].toUpperCase()+s.slice(1), sg=v=>v==null?'not plotted':(v>0?'+':v<0?'−':'')+Math.abs(v)+'°';
 const none={side:'',wall:'medial',implant:'none',fdt:'unknown',timing:'pre',now:'unknown'};
 const P={
+ so:{n:'Example: left superior oblique palsy',about:'A constructed teaching example, not a patient. The left superior oblique and its field are reduced, its yoke (right inferior rectus) and antagonist (left inferior oblique) overact, and the right superior rectus is secondarily weak. Expect left hypertropia, worse on right gaze and left head tilt.',
+   L:[0,5,0,0,-1,-9],R:[0,-3,0,0,2,9],aL:84,aR:118,ext:8,...none},
+ som:{n:'Example: left SO palsy + MR entrapment',about:'A constructed teaching example, not a patient. A trapped left medial rectus limits horizontal movement, and a left superior oblique palsy adds a separate deficit in downgaze with extorsion.',
+   L:[0,4,-11,-4,-1,-9],R:[0,-2,8,3,2,8],aL:60,aR:138,ext:8,...none,side:'L'},
  m:{n:'Example: left medial rectus entrapment',about:'A constructed teaching example of what a trapped left medial rectus should look like. Not a patient.',
    L:[0,0,-11,-4,0,0],R:[0,0,8,3,0,0],aL:70,aR:124,ext:0,...none,side:'L'},
  n:{n:'Blank chart',about:'All muscles at zero. Enter your own values.',L:[0,0,0,0,0,0],R:[0,0,0,0,0,0],aL:100,aR:100,ext:0,...none}
@@ -150,13 +154,23 @@ function analyse(s){
   const [dir,size]=Object.entries(r.mo).sort((x,y)=>y[1]-x[1])[0];
   if(size<3)return r;
   const i=s[eye].reduce((b,v,j)=>under(v)>under(s[eye][b])?j:b,0);
-  return Object.assign(r,{dir,size,i,mus:M[eye][i],yoke:M[other[eye]][i],yv:s[other[eye]][i]});
+  // a second deficit on the other axis (vertical vs horizontal) is reported from 5 degrees
+  const second=Object.entries(r.mo).filter(([k,v])=>horiz(k)!==horiz(dir)&&v>=5).sort((x,y)=>y[1]-x[1])[0]||null;
+  return Object.assign(r,{dir,size,second,i,mus:M[eye][i],yoke:M[other[eye]][i],yv:s[other[eye]][i]});
 }
+const val=(s,e,m)=>s[e][M[e].indexOf(m)]??0;
+const soPalsy=(s,r)=>!!r.eye&&(r.dir==='depression'||r.second?.[0]==='depression')&&val(s,r.eye,'SO')<=val(s,r.eye,'IR')&&s.ext>=5;
 function pattern(s,r){
+  const a=onePattern(s,r);
+  if(!r.second)return a;
+  const b=onePattern(s,{...r,dir:r.second[0]});
+  return[a[0]+' plus '+b[0][0].toLowerCase()+b[0].slice(1),a[1]+' '+b[1]];
+}
+function onePattern(s,r){
   if(!r.eye||!r.dir)return['No clear deficit','No underaction reaches 3°, or the two eyes are too alike to separate.'];
   const E=cap(NAME[r.eye]), v=m=>s[r.eye][M[r.eye].indexOf(m)]??0, so=v('SO'), ir=v('IR');
   if(r.dir==='depression'){
-    if(so<=ir&&s.ext>=5)return[E+' superior oblique (IV nerve) palsy','The superior oblique is the weakest muscle and there is '+s.ext+'° of extorsion in downgaze. Do a head tilt test and double Maddox rod.'+(s.ext>=10?' Extorsion this large means a masked bilateral palsy should be excluded.':'')];
+    if(so<=ir&&s.ext>=5)return[E+' superior oblique (IV nerve) palsy','The superior oblique is the weaker depressor and there is '+s.ext+'° of extorsion in downgaze. Do a head tilt test and double Maddox rod.'+(s.ext>=10?' Extorsion this large means a masked bilateral palsy should be excluded.':'')];
     if(so<=-5&&ir<=-5&&Math.abs(so-ir)<=4)return[E+' depression deficit, probably inferior rectus','Both depressors are weak, but torsion is small, which makes an isolated superior oblique palsy less likely.'+(r.mo.elevation<3?' Preserved elevation is against classic inferior rectus entrapment.':'')+' Mechanical restriction of depression is the main alternative.'];
     return ir<so?[E+' inferior rectus underaction','Paresis, muscle injury or restriction of depression could each cause this. Forced duction and force generation tests help separate them.']
       :[E+' superior oblique underaction','Torsion does not add support here, so confirm with a head tilt test and double Maddox rod.'];
@@ -178,14 +192,24 @@ function fit(s,r){
     :'The main deficit is '+r.dir+'. '+(s.wall==='medial'?'A trapped medial rectus should mainly limit horizontal movement.'+(hz<3?' The '+NAME[s.side]+' eye shows no meaningful abduction or adduction deficit.':''):'A floor fracture should mainly limit vertical movement.')]);
   if(!sideOK){const t=swapState(s),q=analyse(t),m=motions(s.side,t[s.side]),h=m.abduction>=m.adduction?'abduction':'adduction';
     rows.push(['','If eyes swapped',q.eye!==s.side?'Swapping the eyes does not move the deficit to the fractured side.':dirFits(t,q)?'The chart would fit. Check the goggles and labels.':s.wall==='medial'&&m[h]>=3?'The horizontal part would fit, with '+NAME[s.side]+' '+h+' down '+m[h]+'°. The '+q.dir+' deficit would move to the '+NAME[s.side]+' eye and still not be explained by the medial wall.':'The side would fit, but the '+q.dir+' deficit would still not be explained.'])}
+  if(r.second&&s.wall!=='both'){
+    const [d2,n2]=r.second,secOK=dirFits(s,{dir:d2});
+    rows.push(secOK?['yes','Second deficit fits','The '+d2+' deficit of '+n2+'° could come from the '+w+' fracture.']
+      :['no','Second deficit','There is also a '+d2+' deficit of '+n2+'°, which a '+w+' fracture does not explain.'+(d2==='depression'&&soPalsy(s,r)?' The pattern suggests superior oblique palsy, from IV nerve injury or damage near the trochlea.':'')]);
+    if(sideOK&&dirOK!==secOK)return{ok:null,rows,head:'A '+NAME[s.side]+' '+w+' fracture explains only part of this chart'};
+  }
   return{ok:sideOK&&dirOK,rows,head:sideOK&&dirOK?'This chart fits a '+NAME[s.side]+' '+w+' fracture':'This chart does not fit a '+NAME[s.side]+' '+w+' fracture'};
 }
 function plan(s,r,f){
   const p=[],op=s.implant!=='none'||s.fdt!=='unknown';
   if(f.ok===false&&r.eye!==s.side)p.push('Match the name and test date on the chart to the surgical record, and check the red-green goggles and eye labels.');
-  if(r.dir)p.push('Examine ductions in each eye separately, especially '+r.dir+', with a cover test in nine positions.');
+  if(r.dir)p.push('Examine ductions in each eye separately, especially '+r.dir+(r.second?' and '+r.second[0]:'')+', with a cover test in nine positions.');
   if(op&&s.timing==='pre')p.push('Repeat the Hess now. It rechecks the first chart and gives a postoperative baseline.');
   if(s.timing==='post')p.push('Compare with the preoperative Hess. If the deficit is new or worse, get a prompt CT to look for tissue caught by the implant, implant displacement, residual entrapment or haematoma.');
+  if(soPalsy(s,r)){
+    p.push('For the superior oblique, do a head tilt test and double Maddox rod, and look for bilateral palsy.'+(s.side?' Ask about head injury, and check the trochlea and superior oblique on CT.':' Old photographs and vertical fusion range help separate congenital from acquired.'));
+    if(s.side&&r.second&&s.wall!=='floor')p.push('If entrapment is confirmed, release it first and then remeasure, because restriction can distort the vertical and torsional tests. Observe a remaining superior oblique palsy for about 6 months before considering strabismus surgery.');
+  }
   if(s.side&&s.wall==='medial'&&r.dir&&!horiz(r.dir))p.push('Review the preoperative CT for the '+NAME[s.side]+' floor, inferomedial strut and inferior rectus.'+(s.implant==='medial'?' A medial-only implant would not treat a floor defect.':'')+(r.eye!==s.side?' Look for injury to the '+NAME[r.eye]+' orbit too.':''));
   if(s.fdt==='free')p.push('The negative forced duction is reassuring if it was done after the release. It favours paresis for any remaining deficit, but only in the directions tested.');
   if(s.fdt==='tight')p.push('A positive forced duction suggests remaining restriction. Get a CT and consider early re-exploration.');
@@ -227,7 +251,7 @@ function build(){
 }
 function facts(r){
   const f=[['Affected eye',r.eye?cap(NAME[r.eye])+(r.clash?', but field size and muscle values disagree':''):'Not clear'],['Outer field','Left '+s.aL+'%, right '+s.aR+'%']];
-  if(r.dir)f.push(['Main deficit',cap(r.dir)+', '+r.size+'°'],['Weakest muscle',cap(NAME[r.eye])+' '+FULL[r.mus]+' '+sg(s[r.eye][r.i])],['Its yoke',cap(NAME[other[r.eye]])+' '+FULL[r.yoke]+' '+sg(r.yv)]);
+  if(r.dir)f.push(['Main deficit',cap(r.dir)+', '+r.size+'°'],...(r.second?[['Second deficit',cap(r.second[0])+', '+r.second[1]+'°']]:[]),['Largest underaction',cap(NAME[r.eye])+' '+FULL[r.mus]+' '+sg(s[r.eye][r.i])],['Its yoke',cap(NAME[other[r.eye]])+' '+FULL[r.yoke]+' '+sg(r.yv)]);
   return f;
 }
 const about=()=>(s.swapped?'Eyes swapped to test for a goggle or labelling error. ':'')+(s.edited?'Values edited from: '+P[s.key].n+'.':P[s.key].about);
