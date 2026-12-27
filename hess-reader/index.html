@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hess chart reader</title>
-<meta name="claude:search" content="A teaching tool with four sections. The Learn tab has a guided chart-reading lesson, quizzes with explained answers and key terms. The Hess chart reader redraws both eyes from muscle values, names the likely pattern and checks it against an orbital fracture. The socket section takes findings from an anophthalmic socket and suggests dermis fat graft or fat injection, with a labelled diagram and cited evidence. Both copy a text summary. The DCR section compares four incision positions on a diagram, with a view for an epicanthal fold, with placement steps and cited evidence.">
+<meta name="claude:search" content="A teaching tool with seven sections. The Learn tab has a guided chart-reading lesson, quizzes with explained answers and key terms. The Hess chart reader redraws both eyes from muscle values, names the likely pattern and checks it against an orbital fracture. The socket section takes findings from an anophthalmic socket and suggests dermis fat graft or fat injection, with a labelled diagram and cited evidence. Both copy a text summary. The DCR section compares four incision positions on a diagram, with a view for an epicanthal fold, with placement steps and cited evidence. The Levator section demonstrates levator resection in five drawn steps, with a resection estimate and a contour adjustment exercise. The Canthus section demonstrates lateral tarsal strip, canthoplasty and canthopexy step by step. The Implants section compares SupraFOIL with titanium mesh by fracture type.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--ink:light-dark(#14161b,#eef0f4);--soft:light-dark(#50545e,#b3b8c4);--line:light-dark(#c9ccd3,#3b404b);
@@ -107,15 +107,23 @@ nav a[aria-current=page]{border-color:currentColor}
 @media(max-width:700px){.vs{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:110px minmax(0,1fr)}}
 #vDcr{background:light-dark(#dcefe8,#10261f)}#vDcr footer{background:var(--bg)}nav a{white-space:nowrap}
 @media(max-width:400px){nav .wrap{padding-inline:2px;gap:0;justify-content:space-between}nav a{padding-inline:6px}}
+#vLev{background:light-dark(#e2e8f6,#141b2e)}#vCan{background:light-dark(#f8ead0,#2a2010)}#vImp{background:light-dark(#e7ecd9,#1a2113)}#vLev footer,#vCan footer,#vImp footer{background:var(--bg)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.3s .25s ease-in-out forwards}@keyframes dr{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}}
+.cmp{border-collapse:collapse;width:100%;margin-top:12px}.cmp th,.cmp td{text-align:start;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid light-dark(#9aa3b4,#4a5164)}.cmp td:first-child{font-weight:700}.cmp .hit{background:var(--key);color:var(--on)}.cmp .hit td{padding-inline-start:8px}
+.wide td:first-child{width:18%}.wide td{width:41%}
+.kr{display:grid;grid-template-columns:84px repeat(2,minmax(0,140px));gap:10px;align-items:center;margin-bottom:10px}button:disabled{opacity:.45;cursor:default}
+#lOut{grid-template-columns:minmax(0,170px) minmax(0,1fr)}
+@media(max-width:700px){nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;padding-inline:8px}nav a{min-height:44px;padding-block:9px}
+.wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wide tr,.wide td,.wide td:first-child{display:block;width:auto}.wide tr{border-top:1px solid light-dark(#9aa3b4,#4a5164);padding-block:10px}.wide td{border:0;padding:0 0 6px}.wide td[data-h]::before{content:attr(data-h);font-weight:700}}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap"><a href="#learn">Learn</a><a href="#hess">Hess chart</a><a href="#socket">Socket</a><a href="#dcr">DCR</a></div></nav>
+<nav aria-label="Sections"><div class="wrap"><a href="#learn">Learn</a><a href="#hess">Hess chart</a><a href="#socket">Socket</a><a href="#dcr">DCR</a><a href="#levator">Levator</a><a href="#canthus">Canthus</a><a href="#implants">Implants</a></div></nav>
 <div id="vLearn">
 <header><div class="wrap">
-  <h1>Learn Hess charts, socket surgery, nanofat and DCR</h1>
+  <h1>Learn orbital, socket and eyelid surgery</h1>
   <p>Work through the chart, then test yourself. By the end you should be able to:</p>
-  <ul class="goals"><li>find the affected eye, the weak muscle and its yoke on a Hess chart</li><li>tell a likely paresis from a likely restriction, and say how you would confirm it</li><li>choose between a dermis fat graft and fat injection, and place the graft correctly</li><li>explain what nanofat can and cannot do around the eye</li><li>place an external DCR incision and say when to choose another route (<a href="#dcr" style="color:var(--rk)">DCR tab</a>)</li></ul>
+  <ul class="goals"><li>find the affected eye, the weak muscle and its yoke on a Hess chart</li><li>tell a likely paresis from a likely restriction, and say how you would confirm it</li><li>choose between a dermis fat graft and fat injection, and place the graft correctly</li><li>explain what nanofat can and cannot do around the eye</li><li>place an external DCR incision and say when to choose another route (<a href="#dcr" style="color:var(--rk)">DCR tab</a>)</li><li>carry out the steps of a levator resection and correct a poor contour (<a href="#levator" style="color:var(--rk)">Levator tab</a>)</li><li>describe a lateral tarsal strip and say when canthopexy is enough (<a href="#canthus" style="color:var(--rk)">Canthus tab</a>)</li><li>choose between SupraFOIL and titanium mesh for a wall fracture (<a href="#implants" style="color:var(--rk)">Implants tab</a>)</li></ul>
 </div></header>
 <main>
 <section style="padding-top:8px"><div class="wrap two">
@@ -166,7 +174,7 @@ nav a[aria-current=page]{border-color:currentColor}
   <dt>Dermis fat graft</dt><dd>Skin without its epidermis, moved with the fat beneath it. The dermis adds lining and the fat adds volume.</dd>
 </dl></div></section>
 </main>
-<footer><div class="wrap"><p>For education. All charts on this page are constructed and are not patients. Real charts are often less clear, so confirm every reading by examining the patient. Sources for the socket questions are listed on the Socket tab, those for DCR on the DCR tab, and those for nanofat below its lesson.</p></div></footer>
+<footer><div class="wrap"><p>For education. All charts on this page are constructed and are not patients. Real charts are often less clear, so confirm every reading by examining the patient. Sources for the socket questions are listed on the Socket tab, those for the DCR, Levator, Canthus and Implants lessons on their own tabs, and those for nanofat below its lesson.</p></div></footer>
 </div>
 <div id="vHess" hidden>
 <header><div class="wrap">
@@ -365,6 +373,109 @@ nav a[aria-current=page]{border-color:currentColor}
 <footer><div class="wrap"><p>For clinicians. The papers were read as abstracts, and most are small. The placement steps and the distances of 8 and 10 mm are standard surgical teaching, not findings from these papers. The diagram is approximate, and anatomy varies.</p></div></footer>
 </div>
 
+<div id="vLev" hidden>
+<main><section style="padding-top:26px"><div class="wrap">
+  <h1>Levator resection, step by step</h1>
+  <p style="max-width:70ch;margin-block:8px 18px">Anterior approach, through the lid crease. Steps 2 to 4 are drawn as a slice through the lid, with the front of the lid on the left.</p>
+  <div id="lDemo"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Measure: work out a starting point</h2>
+  <p style="max-width:70ch;margin-bottom:18px">Enter the examination findings. The lid level on the table decides the final amount, not the millimetres alone.</p>
+  <div class="two"><div>
+    <div class="six" style="max-width:420px"><label>MRD1, mm<input type="number" id="lM" min="-4" max="4" step="0.5" value="1" inputmode="decimal"></label><label>Levator function, mm<input type="number" id="lF" min="0" max="18" step="1" value="6" inputmode="numeric"></label></div>
+    <dl id="lOut" aria-live="polite" style="margin-top:20px"></dl></div>
+  <div><h3>Beard's table, as reported by Das and colleagues</h3><table class="cmp" id="lBeard"></table>
+    <p class="note" style="margin-top:10px">Ptosis is counted here as 4 mm minus MRD1. If only one lid is affected, compare it with the other lid. Ptosis of exactly 4 mm is treated as severe.</p></div></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>Contour: adjust the three sutures</h2>
+  <p style="max-width:70ch;margin-bottom:18px">Choose a fault, then tighten or loosen each suture until the curve is even. This is a teaching model, so the distances are only illustrative.</p>
+  <div class="topics" id="kPre" role="group" aria-label="Starting shape"></div>
+  <div class="two"><div id="kPic"></div><div><div id="kCtl"></div><div id="kSay" aria-live="polite" style="margin-top:20px"></div></div></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap two">
+  <div><h2>Before you start</h2><ul class="ev">
+    <li><b>Measure</b> MRD1, levator function, crease height and lagophthalmos on both sides.</li>
+    <li><b>Check</b> Bell's phenomenon, corneal sensation, tear film, eye movements and pupils. Look for jaw winking.</li>
+    <li><b>Levator function of 4 mm or less:</b> a frontalis sling is the usual choice. Maximal levator resection is an alternative, with more lagophthalmos.</li>
+    <li><b>Variable ptosis or fatigue:</b> exclude myasthenia first.</li></ul></div>
+  <div><h2>After surgery</h2><ul class="ev">
+    <li><b>Protect the cornea.</b> Use frequent lubricants. Consider a Frost suture, which draws the lower lid up over the eye.</li>
+    <li><b>Expect lagophthalmos.</b> After maximal resection it was seen in 31 of 38 lids, and it lessened with time.</li>
+    <li><b>Under-correction is the commoner fault.</b> It occurred in 19 of 100 patients, against 7 over-corrected.</li>
+    <li><b>Return at once</b> for severe pain, a tense orbit or falling vision.</li></ul></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Sources, from PubMed</h2><ol class="refs" id="lRefs"></ol></div></section></main>
+<footer><div class="wrap"><p>For clinicians. Three of these papers were read in full and the rest as abstracts. Steps without a figure from a study are standard surgical teaching. The drawings are approximate, and this page does not replace supervised training.</p></div></footer>
+</div>
+<div id="vCan" hidden>
+<main><section style="padding-top:26px"><div class="wrap">
+  <h1>Lateral tarsal strip and canthoplasty</h1>
+  <p style="max-width:70ch;margin-block:8px 18px">Canthoplasty releases the lateral canthal tendon and fixes the lid again. The tarsal strip is its most used form. Canthopexy tightens the tendon without releasing it.</p>
+  <div class="topics" id="nPick" role="group" aria-label="Procedure" style="margin-bottom:26px"></div>
+  <div id="nDemo"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>Why the stitch goes inside the rim</h2>
+  <p style="max-width:70ch">Both drawings look down on the eye from above. The lid must follow the curve of the eye, so its anchor sits behind the front edge of the bone.</p>
+  <div class="pics" id="nRim"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap two">
+  <div><h2>Which one to choose</h2><ul class="ev">
+    <li><b>Mild laxity, normal lid length:</b> canthopexy.</li>
+    <li><b>Moderate or severe laxity:</b> lateral tarsal strip, because the lid is also shortened.</li>
+    <li><b>Entropion:</b> tighten the lid and also deal with the retractors. A strip alone recurred in 22% of lids, against 1.6% with added fornix sutures.</li>
+    <li><b>Medial ectropion that stays after a lateral pinch:</b> add a medial spindle.</li>
+    <li><b>Too little skin,</b> as after trauma or blepharoplasty: do not remove any. Use the enhanced strip, and consider a skin graft.</li>
+    <li><b>Prominent eye:</b> a tight lid can slip below the globe. Keep the tension low and set the canthus higher.</li></ul></div>
+  <div><h2>Tests in the clinic</h2><ul class="ev">
+    <li><b>Distraction:</b> pull the lid forward. More than about 8 mm is lax.</li>
+    <li><b>Snap back:</b> pull the lid down and let go. It should return at once, without a blink.</li>
+    <li><b>Lateral pinch:</b> draw the lid outwards. If its position becomes normal, a strip alone may be enough.</li>
+    <li><b>Skin:</b> ask the patient to look up with the mouth open. If the lid is dragged down, skin is short.</li></ul>
+    <h3 style="margin-top:24px">Tell the patient</h3><p style="margin-top:8px;max-width:62ch">The outer corner is often tender for several weeks. The lid may look tight or slightly high at first. A stitch lump or infection can appear later.</p></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Sources, from PubMed</h2><ol class="refs" id="nRefs"></ol></div></section></main>
+<footer><div class="wrap"><p>For clinicians. The Hou, Kopecký and Qureshi papers were read in full and the rest as abstracts. Steps without a source are standard surgical teaching. The drawings are approximate, and this page does not replace supervised training.</p></div></footer>
+</div>
+<div id="vImp" hidden>
+<main><section style="padding-top:26px"><div class="wrap">
+  <h1>SupraFOIL or titanium mesh for an orbital wall fracture</h1>
+  <p style="max-width:70ch;margin-block:8px 18px">In short, use smooth foil where the bone edges can hold it. Use shaped titanium where the wall itself must be rebuilt, and keep bare mesh away from muscle and fat. No study comparing the two directly was found.</p>
+  <div class="topics" id="iPick" role="group" aria-label="Fracture"></div>
+  <div class="two"><div id="iPic"></div><div id="iInfo" aria-live="polite"></div></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Side by side</h2><table class="cmp wide" id="iTab"></table></div></section>
+<section style="padding-top:0"><div class="wrap two">
+  <div><h2>Placing SupraFOIL</h2><ol class="ev">
+    <li><b>Expose the whole edge</b> of the fracture and return all the herniated tissue to the orbit.</li>
+    <li><b>Cut the sheet</b> larger than the hole, with rounded corners. Common thickness is 0.4 mm.</li>
+    <li><b>Rest it on firm bone</b> all round, above all at the back. Keep clear of the optic canal.</li>
+    <li><b>For two walls,</b> one sheet can curve from the floor up the medial wall.</li>
+    <li><b>Fix it if it moves.</b> One screw behind the rim was used in all 181 patients of one series. Another left 227 unfixed and had no late bleeding within its 4 years.</li>
+    <li><b>Repeat forced duction</b> after placing it. The eye must move as freely as before.</li></ol></div>
+  <div><h2>Placing titanium mesh</h2><ol class="ev">
+    <li><b>Prefer a preformed plate.</b> Its contour was closer than hand-bent mesh in a cadaver study, with equal volume.</li>
+    <li><b>Seat it on the posterior ledge.</b> A plate that dips into the sinus leaves the eye sunken.</li>
+    <li><b>Trim sharp edges</b> and fix it with screws at or just behind the rim. Do not leave metal over the rim.</li>
+    <li><b>Put a smooth layer over it,</b> or use a coated plate, so that tissue cannot grow through the holes.</li>
+    <li><b>Repeat forced duction,</b> and check the position on CT.</li></ol></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap two">
+  <div><h2>When foil fails</h2><ul class="ev">
+    <li><b>Late bleeding or infection in the capsule.</b> In 41 patients, 4 bled and 1 had an abscess. All but one of these came 7.8 to 10 years later.</li>
+    <li><b>Sudden proptosis years after repair:</b> image at once, and check clotting if the patient takes warfarin.</li>
+    <li><b>Removal is simple.</b> Nine sheets came out through cuts averaging 1.1 cm, with no change in eye position.</li></ul></div>
+  <div><h2>When mesh fails</h2><ul class="ev">
+    <li><b>Orbital adherence syndrome.</b> Tissue scars into the mesh. The eye is tethered, or the lower lid is pulled down.</li>
+    <li><b>Suspect it</b> when movement worsens in the weeks after surgery and forced duction is tight.</li>
+    <li><b>Treatment</b> is to free the tissue, remove the mesh and put in a smooth sheet. This improved diplopia in small series.</li></ul></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Sources, from PubMed</h2><ol class="refs" id="iRefs"></ol></div></section></main>
+<footer><div class="wrap"><p>For clinicians. These papers were read as abstracts. They are mostly retrospective, and the adherence reports include only patients with problems, so they cannot give a rate. The advice for each fracture is surgical reasoning. SupraFOIL and Supramid are brands of smooth nylon sheet.</p></div></footer>
+</div>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -603,7 +714,28 @@ QA.dcr=[
   ['The eye does not close fully two weeks after an external DCR. What is the most likely cause?',['Small facial nerve branches were injured','The sac was removed','The levator was cut','The stent is too long'],'This was seen in 16 of 215 patients and usually recovered within months. Protect the cornea meanwhile.'],
   ['The patient has a prominent epicanthal fold. Where should the skin incision for DCR go?',['In the lower lid, clear of the fold','Along the edge of the fold','Straight across the fold','Vertically on the nose beside the fold'],'A scar on or beside the fold can contract, deepen it or form a web. An endonasal DCR avoids a skin cut altogether.'],
   ['A firm mass sits above the tendon, with bloody tears. What comes next?',['Imaging and biopsy','Routine external DCR','Probing and syringing only','A larger incision'],'These signs suggest a lacrimal sac tumour. A routine DCR could spread it.']];
-const TOP={chart:'Name the pattern',hess:'Hess principles',sock:'Socket surgery',nano:'Nanofat',dcr:'DCR incision'};
+QA.lev=[
+  ['Which structure tells you that you are directly in front of the levator?',['Yellow preaponeurotic fat','The orbicularis','The tarsus','The conjunctiva'],'The fat lies between the septum and the levator. Draw it up and the aponeurosis is beneath it.'],
+  ['Where is it safest to open the orbital septum?',['High, well above the tarsus','At the top edge of the tarsus','Through the conjunctiva','At the lash line'],'The septum joins the aponeurosis about 4 mm above the tarsus. A low cut can divide the aponeurosis.'],
+  ['When should the skin crease be marked?',['Before the local anaesthetic is injected','After the skin is cut','After the septum is opened','At skin closure'],'The injection swells the lid and moves the crease.'],
+  ['A child under general anaesthesia has levator function of 5 mm. By Berke\'s rule, where should the lid sit on the table?',['Higher than the final height you want','At the final height you want','Lower than the final height you want','Covering half of the pupil'],'With function below 8 mm the lid tends to drop after surgery. If the levator is fully released, some surgeons set it lower.'],
+  ['When should the excess levator be cut off?',['After height and contour are both right','As soon as the levator is free','Before the first stitch','Before the septum is opened'],'Until then you may need to move the stitches.'],
+  ['The lid height is right but there is a sharp central peak. What is the best first step?',['Loosen the central suture or tighten the side sutures','Resect more levator','Cut the skin incision longer','Remove the medial suture'],'A peak means that the centre carries too much of the pull. Share it with the side sutures.']];
+QA.can=[
+  ['What does cantholysis for a lower tarsal strip divide?',['The lower limb of the lateral canthal tendon','Both limbs of the medial canthal tendon','The lower lid retractors only','The upper limb of the lateral canthal tendon'],'The lid should then swing free of the bone.'],
+  ['Where should the tarsal strip be anchored?',['To periosteum inside the lateral rim','To the skin of the temple','To the front surface of the rim','To the orbicularis'],'An anchor inside the rim makes the lid follow the curve of the eye.'],
+  ['How does canthopexy differ from canthoplasty?',['The tendon is tightened without being released','The lid is shortened more','It needs a skin graft','The upper lid is always included'],'Canthoplasty releases the tendon and fixes the lid again.'],
+  ['A patient with ectropion has too little lower lid skin. What should you avoid?',['Removing skin with the strip','Any fixation to bone','A skin graft','Lubricants'],'Removing more skin pulls the lid down again. The enhanced strip removes no skin or muscle.'],
+  ['Why is a tarsal strip alone often not enough for involutional entropion?',['It does not deal with loose lower lid retractors','It always causes ectropion','It lengthens the lid','It weakens the levator'],'Entropion returned in 22% of lids with a strip alone, and in 1.6% when fornix sutures were added.'],
+  ['The lid stands off the eye at the outer corner after a strip. What is the likely cause?',['The stitch is on the front of the rim','The stitch is inside the rim','The conjunctiva was scraped','The skin stitches were removed at 7 days'],'Replace the stitch in periosteum on the inner side of the rim.']];
+QA.imp=[
+  ['What is the main advantage of SupraFOIL over bare titanium mesh?',['A smooth surface that tissue does not grow through','Greater strength over large holes','It is easier to see on CT','It rebuilds the wall without support'],'Bare mesh can let scar grow through its holes and tether the eye.'],
+  ['The floor and medial wall are widely lost, with no posterior ledge. Which implant suits best?',['Shaped titanium with a smooth cover','Thin unsupported foil','Fat graft alone','No implant'],'Foil needs bone to rest on. A shaped plate can be fixed in front and support the back.'],
+  ['Eye movement worsens in the weeks after repair with bare mesh, and forced duction is tight. What is the likely cause?',['Orbital adherence syndrome','A fourth nerve palsy','Normal swelling only','Myasthenia'],'Free the tissue, remove the mesh and place a smooth sheet.'],
+  ['A patient had a nylon foil repair 9 years ago and wakes with sudden proptosis. What should you suspect first?',['Bleeding into the implant capsule','Thyroid eye disease','Titanium allergy','A new floor fracture'],'Late bleeding and infection in the capsule are well described. Image at once.'],
+  ['What must be repeated after the implant is in place?',['Forced duction test','Schirmer test','Hess chart','Gonioscopy'],'It shows whether muscle or fat is caught under the implant.'],
+  ['How strong is the evidence comparing foil with titanium mesh directly?',['No direct comparison was found','Several large randomised trials favour foil','Several large randomised trials favour titanium','A meta-analysis shows no difference'],'The choice rests on separate case series and on surgical reasoning.']];
+const TOP={chart:'Name the pattern',hess:'Hess principles',sock:'Socket surgery',nano:'Nanofat',dcr:'DCR incision',lev:'Levator resection',can:'Lateral canthus',imp:'Wall implants'};
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
 const full=t=>t==='chart'?Object.keys(CH).flatMap(c=>[c+'L',c+'R']):QA[t].map((_,i)=>i);
 let z;
@@ -772,7 +904,151 @@ $('dPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;dc=b.data
 $('dFold').onclick=()=>{fold=!fold;dc=fold?'lid':'tear';showDcr()};
 $('dRefs').innerHTML=DR.map(([a,d,n])=>`<li>${a}, ${n}. <a href="https://doi.org/${d}">${d}</a></li>`).join('');
 showDcr();
-function route(){const h=({'#hess':'#hess','#socket':'#socket','#dcr':'#dcr'})[location.hash]||'#learn';$('vSock').hidden=h!=='#socket';$('vDcr').hidden=h!=='#dcr';$('vHess').hidden=h!=='#hess';$('vLearn').hidden=h!=='#learn';
+{
+// ---------- Step-by-step demonstrations (levator, lateral canthus) ----------
+const INK='var(--ink)',SKN='light-dark(#f7e0d2,#3b2a22)',CUT='light-dark(#b0101e,#ff9a9d)',MUS='light-dark(#b5473f,#c8584e)',FAT='light-dark(#f0c64a,#c79a22)',APO='light-dark(#8d6bb0,#b79bd6)',TAR='light-dark(#5d86b8,#7fa9d8)',BON='light-dark(#cdbf9f,#8b7f63)',SUT='light-dark(#0a6b4a,#6fe0ae)';
+const tx=(a,b,s,t='start',c=INK)=>`<text x="${a}" y="${b}" font-size="17" font-weight="700" text-anchor="${t}" fill="${c}">${s}</text>`;
+const ld=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="${INK}" stroke-width="1.5" fill="none"/>`;
+const st=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const go=(d,c=CUT,w=6)=>st(d,'light-dark(#fff,#14161b)',w+5)+st(d,c,w,'pathLength="1" class="draw"');
+const svg=(w,h,l,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}" style="display:block;width:100%;height:auto"><rect width="${w}" height="${h}" rx="6" fill="${SKN}"/>${b}</svg>`;
+const refs=(id,R)=>$(id).innerHTML=R.map(([a,d,n])=>`<li>${a}, ${n}. <a href="https://doi.org/${d}">${d}</a></li>`).join('');
+function demo(id,steps){let i=0;const el=$(id),show=f=>{const x=steps[i];
+  el.innerHTML=`<div class="topics dem" role="group" aria-label="Steps">${steps.map((s,j)=>`<button type="button" data-i="${j}" aria-pressed="${j===i}">${j+1}. ${s.n}</button>`).join('')}</div>
+  <div class="two"><div>${x.pic()}<p class="note" style="margin-top:8px">${x.cap}</p></div><div><h2>${x.t}</h2><ol class="ev">${x.d.map(v=>`<li>${v}</li>`).join('')}</ol><h3 style="margin-top:20px">Watch for</h3><p style="max-width:62ch">${x.w}</p>${x.e?`<h3 style="margin-top:16px">Evidence</h3><p style="max-width:62ch">${x.e}</p>`:''}
+  <div class="nx"><button type="button" data-go="-1" ${i?'':'disabled'}>Back</button><button type="button" data-go="1" ${i<steps.length-1?'':'disabled'}>Next step</button></div></div></div>`;
+  if(f)(el.querySelector(f+':not(:disabled)')||el.querySelector('[data-go]:not(:disabled)')).focus({preventScroll:true})};
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go){i+=+b.dataset.go;show(`[data-go="${b.dataset.go}"]`)}else{i=+b.dataset.i;show(`[data-i="${i}"]`)}};show()}
+
+// ---------- Levator resection ----------
+// Slice through the upper lid. s: 2 open septum, 3 free levator, 4 measure
+function slice(s){
+  const flap=s===3?'M352 134Q286 150 214 214':'M352 134Q286 168 252 254Q214 246 128 262',cutS=s>1;
+  return svg(560,470,['','','Slice through the upper lid with the septum opened high and fat bulging through','Slice through the upper lid with the levator lifted off the tarsus and conjunctiva','Slice through the upper lid with the levator drawn over the tarsus and the excess measured'][s],
+  `<circle cx="420" cy="330" r="146" fill="light-dark(#fff,#d9d5cc)" stroke="${INK}" stroke-width="2"/><path d="M300 247Q240 330 300 413Z" fill="light-dark(#cfe3f2,#6f93ad)" stroke="${INK}" stroke-width="2"/>${tx(420,340,'Eye','middle','#14161b')}
+  <path d="M196 0H312Q296 40 238 58Q204 44 196 0Z" fill="${BON}" stroke="${INK}" stroke-width="2"/>
+  ${st('M560 142Q470 140 402 180',MUS,9,'opacity=".6"')}
+  <path d="M242 64Q310 60 430 82Q376 100 344 122Q290 158 ${s===2?'262 188Q246 170 226 160Q206 146 214 126Q224 112 238 116':'264 190Q244 130'} 242 64Z" fill="${FAT}" stroke="${INK}" stroke-width="1"/>
+  ${st('M250 372Q246 300 284 236Q316 184 374 178Q394 176 402 184','light-dark(#e58a86,#d9807b)',4)}
+  <path d="M226 368Q228 304 250 250L268 256Q248 310 246 368Z" fill="${TAR}" stroke="${INK}" stroke-width="1.5"/>
+  ${st('M560 98Q440 100 352 134',MUS,16)}
+  ${s===2?st('M232 336Q234 292 246 244Q268 180 352 134',APO,6)+st('M264 248Q296 186 356 146','light-dark(#e07a72,#d2665d)',5):st(flap,APO,7)+st(s===3?'M356 145Q290 164 224 220':'M356 145Q296 174 262 256','light-dark(#e07a72,#d2665d)',5)}
+  <circle cx="352" cy="124" r="6" fill="${INK}"/>
+  ${st('M234 58Q236 84 '+(cutS?'238 104':'262 200'),INK,4)+(cutS?st('M252 166L262 198',INK,4):'')}
+  ${st(s===4?'M150 30Q166 110 178 186':'M150 30Q172 150 190 236','light-dark(#c98f73,#a87359)',7)+st('M200 266Q210 320 222 372H250','light-dark(#c98f73,#a87359)',7)}
+  ${st(s===4?'M180 40Q192 110 200 176':'M180 40Q198 140 208 226',MUS,7,'opacity=".75"')+st('M214 272Q218 320 228 358',MUS,5,'opacity=".75"')}
+  ${st('M224 374Q196 384 182 374',INK,3)}
+  ${tx(378,34,'Septum')+ld(374,30,238,80)}${tx(420,66,'Fat')+ld(416,64,370,80)}${tx(16,452,'Lashes')+ld(76,446,184,380)}${tx(12,70,'Skin')+ld(52,64,156,64)}
+  ${s===2?tx(12,112,'Open here,')+tx(12,132,'high up')+ld(98,118,218,124)+go('M184 250Q222 214 240 108')+tx(470,86,'Levator')+tx(12,300,'Skin cut')+ld(84,294,186,254)+tx(150,446,'Tarsus')+ld(186,430,238,340):''}
+  ${s===3?tx(12,126,'Levator and')+tx(12,146,'Müller, lifted')+ld(128,140,216,206)+go('M262 262Q262 222 330 178')+tx(150,446,'Conjunctiva')+ld(204,430,250,350)+tx(470,86,'Levator'):''}
+  ${s===4?`<g stroke="${INK}" stroke-width="2.5" fill="none"><path d="M250 230Q200 224 128 238M251 220V244M128 226V252"/></g>`+tx(12,176,'Measure')+tx(12,196,'this part')+ld(94,192,160,228)+go('M242 292Q276 290 270 262Q258 244 236 262',SUT,5)+tx(150,446,'Stitch to tarsus')+ld(222,430,252,294)+tx(12,316,'Excess')+ld(66,300,140,266)+tx(470,86,'Levator'):''}`)}
+const lidFront=(open,b)=>svg(560,400,open?'Front view of the open eye with three sutures in the upper lid':'Front view of the closed left upper lid with the crease incision marked',`<path d="M70 72Q280 -4 500 84" fill="none" stroke="${INK}" stroke-width="17" stroke-linecap="round" opacity=".5"/>${b}`);
+refs('lRefs',[['Das 2023','10.7759/cureus.42136','source of the Beard table, 10 patients'],['Kang 2019','10.1136/bjophthalmol-2018-311945','formula for intraoperative lagophthalmos, 38 lids in children under general anaesthesia'],['Rakha 2021','10.1177/1120672120951760','test of that formula, successful in 15 of 20 lids'],['Cates 2001','10.1038/eye.2001.247','100 patients with congenital ptosis'],['Hylkema 1989','10.1136/bjo.73.6.416','the length could not be predicted before surgery, 44 eyes'],['Wuthisiri 2022','10.2147/OPTH.S340781','maximal resection with levator function of 4 mm or less, 38 lids'],['Diab 2025','10.4103/sjopt.sjopt_322_24','randomised trial of two levator operations, 34 children'],['Kim 2018','10.1007/s00266-017-0982-0','change in lid height after surgery, 110 eyes'],['Kakizaki 2010','10.1097/IOP.0b013e3181be3097','where the septum joins the aponeurosis'],['Kakizaki 2009','10.1016/j.ophtha.2009.04.005','the septum in cadavers, centrally and at the sides'],['Jeong 1999','10.1001/archopht.117.7.907','the Asian upper lid without a crease'],['Ayintap 2025','10.1186/s12886-025-04318-y','two or three sutures, 60 patients'],['Cang 2023','10.1007/s00266-023-03382-3','several suture sites, 81 eyes']]);
+demo('lDemo',[
+ {n:'Incise',t:'Incise along the lid crease',cap:'Patient\'s left upper lid, closed. The dashed line is the crease and the coloured line is the incision.',d:['<b>Mark first,</b> before the injection swells the lid. Copy the crease height of the other lid.','<b>No crease to copy?</b> 8 to 10 mm above the lashes is usual in lids with a high crease. Asian lids often need a lower mark.','<b>Inject</b> a small volume just under the skin and put in a corneal shield.','<b>Stretch the lid flat</b> and cut the skin only, over the central two thirds of the lid.','<b>Lift and cut the orbicularis</b> along the same line, then control bleeding.'],w:'Too much local anaesthetic weakens the levator, so the lid height misleads you in an awake patient.',e:'Marking the crease, then a skin and muscle flap up to the septum, is the sequence described by Wuthisiri and colleagues.',
+  pic:()=>lidFront(0,`<path d="M84 262Q280 366 478 252" fill="none" stroke="${INK}" stroke-width="4"/>${[...Array(15)].map((_,i)=>{const t=(i+.5)/15,x=84+394*t,y=(1-t)*(1-t)*262+2*t*(1-t)*366+t*t*252;return st(`M${x} ${y}q${(t-.5)*16} 14 ${(t-.5)*30} 20`,INK,2.5)}).join('')}
+   ${st('M80 222Q280 176 482 214',INK,2.5,'stroke-dasharray="7 8"')}${go('M140 210Q280 182 420 203')}${st('M280 198V306M270 198H290M270 306H290',INK,2.5)}${tx(296,240,'8 to 10 mm, or as')+tx(296,261,'the other lid')}${tx(16,170,'Lid crease')+ld(66,178,96,214)}${tx(12,388,'Nose side')+tx(548,388,'Ear side','end')}`)},
+ {n:'Septum',t:'Open the orbital septum',cap:'Slice through the lid. The red line runs up beneath the orbicularis, then through the septum.',d:['<b>Work upwards</b> beneath the orbicularis for a short distance before opening anything.','<b>Press gently on the eye.</b> The fat pushes the septum forward and shows you where it is.','<b>Lift the septum</b> with forceps and make a small cut high up, well above the tarsus.','<b>Yellow fat bulges out.</b> Open the septum to each side with scissors.','<b>Draw the fat upwards.</b> The smooth white sheet directly beneath it is the levator aponeurosis.'],w:'If you cut low, just above the tarsus, you may cut the aponeurosis itself. If no fat appears, stop and check your layer.',e:'The septum joined the aponeurosis about 4 mm above the tarsus in both white and Asian lids. In cadavers the join was lower at the outer side, at 0.9 mm. In Asian lids without a crease it can lie below the top of the tarsus.',pic:()=>slice(2)},
+ {n:'Free levator',t:'Free the levator',cap:'Slice through the lid. The red line is the plane between Müller\'s muscle and the conjunctiva.',d:['<b>Bare the upper third of the tarsus</b> on its front surface.','<b>Detach the aponeurosis and Müller\'s muscle</b> from the top of the tarsus.','<b>Balloon the conjunctiva</b> with fluid, then peel the muscle off it.','<b>Hold the free edge</b> with a ptosis clamp or stay sutures and dissect upwards.','<b>Large resection:</b> cut the medial and lateral horns with straight upward cuts.'],w:'The superior oblique tendon lies medially and the lacrimal gland laterally, so keep the horn cuts vertical. Repair any hole in the conjunctiva.',e:'In a trial of 34 children, releasing the muscle fully gave better contour and less early lagophthalmos than adding a tarsectomy. Whether to cut Whitnall\'s ligament is debated.',pic:()=>slice(3)},
+ {n:'Measure',t:'Measure the length to resect',cap:'Slice through the lid. The bracket is the part to be removed, from the tarsal stitch to the cut end.',d:['<b>Pull the levator down over the tarsus</b> with a light, steady pull.','<b>Pass one central stitch</b> through partial-thickness tarsus and then the levator, at your estimated length. Tie it in a slip knot.','<b>Check that the stitch does not show</b> on the inner side of the lid.','<b>Read the lid level.</b> In an awake patient, sit them up and match the other lid. Under general anaesthesia, use the targets in the next section.','<b>Move the stitch</b> up or down the levator until the level is right.','<b>Measure from stitch to cut end</b> with a calliper, record it, then cut. Leave a small cuff beyond the stitch.'],w:'Do not cut the excess until height and contour are both right. The harder you pull, the longer the measurement, so figures differ between surgeons.',e:'Hylkema and Koornneef found that the length could not be predicted before surgery. In lids with 4 mm or less of function, successful cases had a mean of 18 mm removed and failures 14 mm.',pic:()=>slice(4)},
+ {n:'Contour',t:'Adjust the contour',cap:'Patient\'s left eye. The numbers show the order of the sutures.',d:['<b>Central suture first,</b> at the desired peak. This is usually at the pupil or just on its nasal side.','<b>Add the medial and lateral sutures,</b> each through the tarsus at the same height above the lid edge.','<b>Look at the curve from the front.</b> It should be smooth, without a peak or a flat part.','<b>Adjust one suture at a time,</b> then look again.','<b>Tie them,</b> remove the excess, and form the crease by catching the levator edge in the skin or orbicularis stitches.'],w:'Sutures too low on the tarsus can turn the lid edge out. Lashes that point down need a firmer crease stitch.',e:'Starting with three sutures or with two gave similar symmetry, 72% and 75.5%. After surgery, lids with function of 7 mm or more ended slightly higher than set, and those below 5 mm slightly lower.',
+  pic:()=>lidFront(1,`<path d="M62 232Q170 128 276 128Q410 132 500 218Q400 306 280 308Q150 306 62 232Z" fill="light-dark(#fff,#ece8e1)" stroke="${INK}" stroke-width="3"/><clipPath id="lcp"><path d="M62 232Q170 128 276 128Q410 132 500 218Q400 306 280 308Q150 306 62 232Z"/></clipPath><g clip-path="url(#lcp)"><circle cx="288" cy="178" r="66" fill="#5b3d2a"/><circle cx="288" cy="178" r="25" fill="#111"/></g>${st('M62 232Q170 128 276 128Q410 132 500 218',INK,6)}${st('M70 176Q180 78 286 76Q420 82 498 172',INK,2.5,'stroke-dasharray="7 8"')}
+   ${[[274,108,1],[182,132,2],[372,126,3]].map(([x,y,n])=>go(`M${x-14} ${y}H${x+14}`,SUT,7)+`<circle cx="${x}" cy="${y-28}" r="14" fill="${INK}"/><text x="${x}" y="${y-22}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--bg)">${n}</text>`).join('')}${tx(12,380,'Nose side')+tx(548,380,'Ear side','end')}`)}]);
+
+const BE=[['Up to 2 mm','over 10 mm','10 to 13 mm',(p,f)=>p<=2&&f>10],['3 mm','over 8 mm','14 to 17 mm',(p,f)=>p>2&&p<4&&f>8],['3 mm','5 to 8 mm','18 to 22 mm',(p,f)=>p>2&&p<4&&f>=5&&f<=8],['Over 4 mm','under 5 mm','over 23 mm',(p,f)=>p>=4&&f<5]];
+function levCalc(){const m=parseFloat($('lM').value),f=parseFloat($('lF').value),ok=m>=-4&&m<=4&&f>=0&&f<=18,p=4-m,hit=ok?BE.findIndex(b=>b[3](p,f)):-1;
+  $('lBeard').innerHTML=`<thead><tr><th scope="col">Ptosis</th><th scope="col">Levator function</th><th scope="col">Resect</th></tr></thead><tbody>${BE.map((b,i)=>`<tr${i===hit?' class="hit"':''}><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}${i===hit?' (matches)':''}</td></tr>`).join('')}</tbody>`;
+  $('lOut').innerHTML=!ok?'<dt>Check the numbers</dt><dd>MRD1 runs from −4 to 4 mm and levator function from 0 to 18 mm.</dd>':[['Ptosis',p+' mm'],
+   ['Resection to plan for',hit<0?'No row of the table fits. Choose between the nearest rows and rely on the lid level.':BE[hit][2]+(f<5?'. Consider a frontalis sling instead.':'')],
+   ['Lid level to aim for',f<8?'Higher than the final height you want.'+(f<=4?' Set the lid edge at the top of the cornea.':''):f>8?'Lower than the final height you want, because the lid will rise.':'The final height you want, covering about 2 mm of the cornea.'],
+   ...(f>=4&&f<=7?[['After full release of the levator',`Lower: about ${f<6?2:3} mm below the top of the cornea.`]]:[]),
+   ['Gap when closed, on the table',f<4?'The formula was tested only with levator function of 4 mm or more.':(9.08-.48*m-.26*f).toFixed(1)+' mm, for children under general anaesthesia']].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}
+$('lM').oninput=$('lF').oninput=levCalc;levCalc();
+$('lOut').insertAdjacentHTML('afterend','<p class="note" style="margin-top:16px;max-width:60ch">The lid levels follow Berke, as described by Wuthisiri and colleagues. The lower setting after full release comes from Diab and colleagues. The gap uses the formula of Kang and colleagues: 9.08 − 0.48 × MRD1 − 0.26 × levator function. In a later test it succeeded in 15 of 20 lids.</p>');
+
+const KP={med:['Medial droop',[-2,0,0]],peak:['Central peak',[0,2,0]],lat:['Lateral flare',[0,0,2]],hi:['Too high',[2,2,2]],lo:['Too low',[-2,-2,-2]]};
+let kt=[-2,0,0],kp='med';
+function contour(foc){const [m,c,l]=kt,e=[.75*m+.25*c,.7*c+.15*(m+l),.75*l+.25*c],Y=[146,126,144].map((y,i)=>y-9*e[i]),P=[[60,196],[60,196],[158,Y[0]],[252,Y[1]],[352,Y[2]],[470,186],[470,186]];
+  let d='M60 196',z='';for(let i=1;i<5;i++){const [a,b,q,r]=P.slice(i-1,i+3),k=(u,v,w,s)=>[u[0]+s*(w[0]-v[0])/6,u[1]+s*(w[1]-v[1])/6],x=k(b,a,q,1),y=k(q,b,r,-1);d+=`C${x} ${y} ${q}`}
+  const lid=d+'Q360 270 250 272Q130 268 60 196Z',avg=(m+c+l)/3,sd=(m+l)/2,mrd=((168-Y[1])/9).toFixed(1);
+  const say=Math.max(...kt)-Math.min(...kt)<1?(avg>=1?['Too high all along','Loosen all three sutures by the same amount, so that less levator is taken up.']:avg<=-1?['Too low all along','Advance all three sutures by the same amount, so that more levator is taken up.']:['Good height and contour','The curve is smooth and peaks at or just nasal to the pupil. Tie the sutures and trim the excess.']):
+   c-sd>=1.5&&c>m&&c>l?['Central peak','Loosen the central suture. If the height is right, tighten both side sutures instead.']:Math.min(m,l)-c>=1?['Flat centre','Tighten the central suture.']:m<l&&m<c?['Medial droop','Tighten the medial suture. If it stays low, place that suture further medially.']:l<m&&l<c?['Lateral droop','Tighten the lateral suture. If it stays low, place that suture further laterally.']:l>=m?['Lateral flare','Loosen the lateral suture. If it stays high, check that the lateral horn is released.']:['Medial flare','Loosen the medial suture.'];
+  $('kPre').innerHTML=Object.entries(KP).map(([a,b])=>`<button type="button" data-k="${a}" aria-pressed="${a===kp}">${b[0]}</button>`).join('');
+  $('kPic').innerHTML=svg(530,320,`Front view of the left eye. ${say[0]}.`,`<path d="${lid}" fill="light-dark(#fff,#ece8e1)"/><clipPath id="kcp"><path d="${lid}"/></clipPath><g clip-path="url(#kcp)"><circle cx="262" cy="168" r="54" fill="#5b3d2a"/><circle cx="262" cy="168" r="21" fill="#111"/></g>${st('M60 196Q130 268 250 272Q360 270 470 186',INK,3)}${st('M60 196C93 171 126 154 158 146C190 134 220 126 252 126C285 126 318 132 352 144C390 154 430 172 470 186',INK,2,'stroke-dasharray="4 7" opacity=".6"')}${st(d,INK,7)}
+   ${[158,252,352].map((x,i)=>st(`M${x-12} ${Y[i]-20}H${x+12}`,SUT,7)+tx(x,Y[i]-34,['Medial','Central','Lateral'][i],'middle')).join('')}${tx(12,308,'Nose side')+tx(518,308,'Ear side','end')}`)+'<p class="note" style="margin-top:8px">The dotted line is the target curve.</p>';
+  $('kCtl').innerHTML=['Medial','Central','Lateral'].map((n,i)=>`<div class="kr"><b>${n}</b><button type="button" data-s="${i}" data-v="-1" ${kt[i]<=-3?'disabled':''} aria-label="Loosen ${n.toLowerCase()} suture">Loosen</button><button type="button" data-s="${i}" data-v="1" ${kt[i]>=3?'disabled':''} aria-label="Tighten ${n.toLowerCase()} suture">Tighten</button></div>`).join('');
+  $('kSay').innerHTML=`<h3 style="font-size:24px">${say[0]}</h3><p style="margin-top:6px;max-width:56ch">${say[1]}</p><p style="margin-top:10px">MRD1 in this model: <b>${mrd} mm</b></p>`;
+  if(foc)document.querySelector(foc+':not(:disabled)')?.focus({preventScroll:true})}
+$('kPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;kp=b.dataset.k;kt=[...KP[kp][1]];contour(`#kPre [data-k=${kp}]`)};
+$('kCtl').onclick=e=>{const b=e.target.closest('button');if(!b)return;kp='';kt[b.dataset.s]+=+b.dataset.v;contour(`#kCtl [data-s="${b.dataset.s}"][data-v="${b.dataset.v}"]`)};contour();
+
+// ---------- Lateral canthus ----------
+// Patient's left outer canthus. o: lid (0 lax,1 free,2 tight), body: drawing for the step
+function outer(l,o,body){const low=['M40 262Q170 346 300 306Q352 286 384 226','M40 262Q170 352 290 338Q340 332 372 300','M40 262Q190 318 300 280Q350 258 390 216'][o];
+  return svg(560,420,l,`<path d="M446 0Q418 110 432 216Q444 330 420 420H560V0Z" fill="${BON}" opacity=".55"/>${st('M446 0Q418 110 432 216Q444 330 420 420',INK,2.5,'stroke-dasharray="3 8"')}
+  <path d="M40 262Q140 110 270 124Q350 138 ${o===2?'390 216':'384 226'}L${o===1?'372 300Q340 332 290 338Q170 352 40 262':o===2?'390 216Q350 258 300 280Q190 318 40 262':'384 226Q352 286 300 306Q170 346 40 262'}Z" fill="light-dark(#fff,#ece8e1)"/><circle cx="170" cy="222" r="66" fill="#5b3d2a"/><circle cx="170" cy="222" r="25" fill="#111"/>
+  ${st('M40 262Q140 110 270 124Q350 138 '+(o===2?'390 216':'384 226'),INK,5)}${st(low,INK,5)}
+  ${tx(552,30,'Orbital rim','end')}${tx(12,408,'Nose side')}${body}`)}
+const tend=(a,b)=>st('M386 218L442 196',APO,9)+(a?st('M386 230L442 206',b||APO,9):'');
+const LTS=[
+ {n:'Canthotomy',t:'Cut the outer corner',cap:'Patient\'s left eye, outer corner. The dotted line is the front edge of the orbital rim.',d:['<b>Inject</b> the outer lid, the canthus and down to the bone of the rim.','<b>Clamp the corner</b> for a few seconds to reduce bleeding.','<b>Cut horizontally</b> outwards from the canthus to the rim, about 5 to 10 mm.','<b>Spread down</b> to the rim so that you can see the periosteum.'],w:'Keep the cut horizontal and in a skin line. A cut that slopes down heals as a visible notch.',e:'Anderson and Gordy described the operation in 1979, with good results in 51 cases.',pic:()=>outer('Outer corner of the left eye with a horizontal canthotomy',0,tend(1)+go('M386 226H470')+tx(548,262,'Cut to','end')+tx(548,283,'the rim','end'))},
+ {n:'Cantholysis',t:'Release the lower limb of the tendon',cap:'The purple bands are the two limbs of the lateral canthal tendon.',d:['<b>Pull the lower lid</b> upwards and outwards, to put the tendon on stretch.','<b>Strum with closed scissors.</b> The tight band is the lower limb.','<b>Cut it</b> with the scissors pointing down and towards the rim.','<b>Test the release.</b> The lid should swing free of the bone.'],w:'Leave the upper limb intact. If the lid does not move freely, some fibres remain.',e:'',pic:()=>outer('Lower limb of the lateral canthal tendon cut and the lower lid free',1,tend(0)+st('M382 292L404 268',APO,9)+st('M424 236L442 214',APO,9)+go('M396 224L436 262')+tx(548,300,'Lower limb','end')+tx(548,321,'cut','end')+tx(548,172,'Upper limb','end')+ld(462,180,430,198))},
+ {n:'Make the strip',t:'Make the tarsal strip',cap:'The blue tab is bare tarsus, ready to be stitched.',d:['<b>Split the lid</b> at the grey line, over the length you expect to shorten.','<b>Take off the front layer</b> there: skin, orbicularis and lashes.','<b>Trim the lid edge</b> along the top of the strip.','<b>Cut along the lower border</b> of the tarsus to free it from the retractors.','<b>Scrape the conjunctiva</b> off the back of the strip.'],w:'Remove every lash root and all lid edge skin. Buried skin can form a cyst.',e:'Leaving the conjunctiva on did not clearly matter: complications occurred in 10% with it and 8% without it.',pic:()=>outer('Strip of bare tarsus made at the outer end of the lower lid',1,tend(0)+`<path d="M296 336Q344 330 376 296L394 316Q356 356 300 362Z" fill="${TAR}" stroke="${INK}" stroke-width="2"/>`+go('M292 334L300 364')+tx(548,366,'Tarsal strip','end')+ld(446,360,382,322)+tx(150,392,'Split here')+ld(236,384,292,360))},
+ {n:'Set the length',t:'Set the length',cap:'The lid is drawn towards the rim. The part that overlaps the rim is excess.',d:['<b>Draw the strip to the rim</b> with gentle tension.','<b>Mark where it meets the bone.</b> The strip should reach the inside of the rim without strain.','<b>Trim the excess.</b> Leave enough tarsus to hold the stitch.','<b>Remove skin only if it is spare,</b> as a small triangle.'],w:'If you shorten too much, the lid slides under a prominent eye and the canthus is pulled out of place. Remove less than you think you need.',e:'With short skin, the enhanced strip described by Jordan and Anderson removes no skin or muscle.',pic:()=>outer('Tarsal strip drawn across to the orbital rim and marked for trimming',2,tend(0)+`<path d="M330 264Q372 240 392 212L486 176L496 200L404 240Q374 270 340 290Z" fill="${TAR}" stroke="${INK}" stroke-width="2"/>`+go('M430 188L440 232')+tx(548,120,'Trim the','end')+tx(548,141,'excess','end')+ld(490,146,474,184))},
+ {n:'Fix to bone',t:'Stitch it inside the rim',cap:'The green stitch passes through periosteum on the inner side of the rim.',d:['<b>Use a strong stitch</b> with a small, half-circle needle, such as 5-0 polypropylene or polyglactin.','<b>Take a firm bite of periosteum</b> just inside the rim, at the lateral tubercle.','<b>Pass both ends through the strip,</b> one near its top and one near its bottom.','<b>Aim slightly high.</b> The outer canthus normally sits 1 to 2 mm above the inner one.','<b>Tie it</b> while watching the lid. It should rest against the eye and meet the lower edge of the cornea.'],w:'Tug on the stitch before tying. If it slides, you have muscle and not periosteum.',e:'In 1,079 operations, polypropylene and polyglactin had similar rates of dehiscence and repeat surgery. Laxity, granuloma and stitch infection were commoner with polyglactin.',pic:()=>outer('Tarsal strip stitched to the periosteum inside the orbital rim',2,tend(0)+`<path d="M330 264Q372 240 392 212L426 198L436 220L404 240Q374 270 340 290Z" fill="${TAR}" stroke="${INK}" stroke-width="2"/>`+go('M410 214Q428 184 446 194Q456 212 420 230',SUT,5)+tx(548,262,'Periosteum,','end')+tx(548,283,'inside rim','end')+ld(462,252,442,214))},
+ {n:'Close',t:'Rebuild the corner and close',cap:'The lid now rests against the eye, with a sharp outer corner.',d:['<b>Join the two grey lines</b> at the corner with one fine buried stitch.','<b>Close the orbicularis</b> over the strip stitch.','<b>Close the skin</b> and apply antibiotic ointment.','<b>Take skin stitches out</b> at 7 to 10 days.'],w:'A gap or overlap at the corner shows for good, so redo the corner stitch if the lids do not meet neatly.',e:'In 85 lids with involutional ectropion, 4 needed a second operation.',pic:()=>outer('Outer canthus closed with the lower lid tight against the eye',2,go('M384 206Q400 206 396 224',SUT,5)+[410,428,446,464].map(x=>st(`M${x} 206V228`,SUT,4)).join('')+st('M392 217H474',INK,2.5)+tx(548,262,'Corner stitch,','end')+tx(548,283,'then skin','end'))}];
+const PLS=[
+ {n:'Release',t:'Release the lower lid',cap:'Patient\'s left eye, outer corner. Only the lower limb of the tendon is cut.',d:['<b>Mark and inject</b> as for a tarsal strip.','<b>Make a short horizontal canthotomy</b> to the rim.','<b>Cut the lower limb</b> of the tendon and check that the lid swings free.'],w:'This choice suits laxity that needs only a little shortening. For marked laxity, make a strip.',e:'',pic:LTS[1].pic},
+ {n:'Shorten',t:'Shorten the lid in one piece',cap:'The coloured line is the full-thickness cut through the outer end of the lid.',d:['<b>Draw the lid outwards</b> to the rim with gentle tension.','<b>Mark the overlap</b> on the lid edge.','<b>Cut away that piece</b> through the whole thickness of the lid, at right angles to its edge.'],w:'Remove a little at a time. You can take more, but you cannot put it back.',e:'',pic:()=>outer('Full-thickness piece removed from the outer end of the lower lid',1,tend(0)+`<path d="M318 336Q352 326 372 300L392 322Q366 362 326 372Z" fill="${CUT}" opacity=".35"/>`+go('M316 334L328 376')+tx(548,366,'Remove','end')+ld(480,360,376,334))},
+ {n:'Fix to bone',t:'Fix the cut tarsus inside the rim',cap:'The green stitch joins the cut edge of the tarsus to periosteum inside the rim.',d:['<b>Bite the periosteum</b> just inside the rim, level with or slightly above the inner canthus.','<b>Pass both ends</b> through the cut edge of the tarsus.','<b>Tie it</b> and check that the lid follows the curve of the eye.'],w:'A stitch on the front of the rim pulls the lid off the eye.',e:'',pic:()=>outer('Cut edge of the lower tarsus stitched to the inside of the orbital rim',2,tend(0)+go('M378 236Q400 190 444 196Q452 214 388 246',SUT,5)+tx(548,262,'Periosteum,','end')+tx(548,283,'inside rim','end')+ld(462,252,442,212))},
+ {n:'Close',t:'Rebuild the corner and close',cap:LTS[5].cap,d:LTS[5].d,w:LTS[5].w,e:'',pic:LTS[5].pic}];
+const PEX=[
+ {n:'Small cut',t:'Make a small cut beside the corner',cap:'The corner itself is not cut.',d:['<b>Mark a 5 to 7 mm line</b> that starts 5 mm outside the canthus.','<b>Cut the skin</b> and spread bluntly to the rim.','<b>Show the periosteum</b> on the inner side of the rim, at the lateral tubercle.'],w:'Choose this for mild to moderate laxity only. It does not shorten the lid.',e:'Technique of Qureshi and colleagues, used in 28 lids.',pic:()=>outer('Short skin incision beside an intact outer canthus',0,tend(1)+go('M412 226H470')+tx(548,262,'5 to 7 mm','end')+tx(548,283,'cut','end'))},
+ {n:'Stitch',t:'Pass the stitch',cap:'The green stitch joins the periosteum to the tendon and the outer edge of the tarsus.',d:['<b>Pass a 4-0 polydioxanone stitch</b> through periosteum inside the rim, at the height you want.','<b>Pass it through the tendon</b> and the outer border of the lower tarsus.','<b>Stay clear of the lid edge</b> and the canthal angle.'],w:'A high stitch lifts the outer corner. Compare it with the other side before you tie.',e:'',pic:()=>outer('Stitch from the periosteum inside the rim to the tendon and lower tarsus',0,tend(1)+go('M374 248Q392 190 444 188Q454 208 384 254',SUT,5)+tx(548,262,'Periosteum,','end')+tx(548,283,'inside rim','end')+ld(462,252,442,208))},
+ {n:'Tie and close',t:'Tie and close',cap:'The lid is raised and tightened while the corner stays intact.',d:['<b>Tie the stitch</b> until the lid sits at the height you want.','<b>Close the orbicularis</b> with one buried stitch.','<b>Close the skin.</b>'],w:'If the lid is still loose after tying, change to a tarsal strip.',e:'The lower lid rose by a mean of 1.0 mm. Ectropion returned in one lid within 3 months, and it was then treated with a tarsal strip.',pic:()=>outer('Outer canthus tightened with a short closed skin incision',2,tend(1)+st('M414 217H466',INK,2.5)+[424,440,456].map(x=>go(`M${x} 206V228`,SUT,4)).join('')+tx(548,262,'Skin closed','end'))}];
+const NP={strip:['Lateral tarsal strip',LTS],plast:['Canthoplasty without a strip',PLS],pexy:['Canthopexy',PEX]};let np='strip';
+function showCan(){$('nPick').innerHTML=Object.entries(NP).map(([a,b])=>`<button type="button" data-n="${a}" aria-pressed="${a===np}">${b[0]}</button>`).join('');demo('nDemo',NP[np][1])}
+$('nPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;np=b.dataset.n;showCan();$('nPick').querySelector('[aria-pressed=true]').focus({preventScroll:true})};showCan();
+$('nRim').innerHTML=[['Inside the rim: the lid follows the eye',1],['On the front of the rim: the lid stands away',0]].map(([c,g])=>`<figure>${svg(360,250,c,`<circle cx="170" cy="150" r="92" fill="light-dark(#fff,#d9d5cc)" stroke="${INK}" stroke-width="2"/>${tx(170,158,'Eye','middle','#14161b')}<path d="M296 126Q282 160 300 250H350V130Q322 104 296 126Z" fill="${BON}" stroke="${INK}" stroke-width="2"/>${go(g?'M40 118Q80 46 170 48Q258 54 292 158':'M40 118Q80 46 170 46Q250 60 318 114',TAR,8)}<circle cx="${g?292:318}" cy="${g?160:114}" r="7" fill="${SUT}" stroke="${INK}" stroke-width="2"/>${tx(12,28,'Lower lid')+tx(325,200,'Rim','middle','#14161b')+(g?'':tx(348,60,'Gap','end')+ld(314,64,250,92))}`)}<figcaption><b>${c}</b></figcaption></figure>`).join('');
+refs('nRefs',[['Anderson 1979','10.1001/archopht.1979.01020020510021','the first description, 51 cases'],['Jordan 1989','10.1001/archopht.1989.01070010618042','the enhanced strip, for lids short of skin'],['Hou 2021','10.1016/j.aopr.2021.100004','85 lids with involutional ectropion'],['Kopecký 2022','10.3389/fopht.2022.871964','review of the technique and its uses'],['Moledina 2024','10.1038/s41433-023-02768-6','two suture types, 1,079 operations'],['Clauss 2022','10.1097/IOP.0000000000002159','with and without removing the conjunctiva'],['Kam 2012','10.1038/eye.2012.34','strip alone or with a medial spindle, 67 eyes'],['Rougraff 2001','10.1097/00002341-200107000-00008','involutional entropion, 152 lids. Only 18 had a strip alone'],['Vagefi 2009','10.1001/archfaci.11.2.136','normal height of the outer canthus, and a strip with a small tarsorrhaphy'],['Qureshi 2022','10.4103/ijo.IJO_3126_21','simplified canthopexy, 28 lids'],['Georgescu 2014','10.1097/ICU.0000000000000094','review of when to choose canthoplasty or canthopexy']]);
+
+// ---------- Orbital wall implants ----------
+const IM={
+ floor:{n:'Floor only',use:'f',v:'SupraFOIL, if the edges are firm',why:'The sheet spans the hole and rests on bone all round. Its smooth surface lets the inferior rectus and fat glide.',swap:'Choose shaped titanium if the hole is very large or has no ledge at the back.',ev:'In 80 isolated floor fractures repaired with a wraparound sheet, one patient had enophthalmos of 2 mm. No implant was removed.'},
+ med:{n:'Medial wall only',use:'m',v:'SupraFOIL',why:'A thin sheet slides in easily behind the caruncle. It keeps the medial rectus off the broken edges.',swap:'Choose shaped titanium if the whole wall is gone and the sheet will not stay in place.',ev:'The large foil series mix walls together, so no figure for the medial wall alone was found.'},
+ both:{n:'Floor and medial wall',use:'fm',v:'Either. One curved sheet of foil is reasonable if its edges are supported',why:'One 0.4 mm sheet can run from the floor up the medial wall, without a joint between two implants.',swap:'Lean towards shaped titanium if the bony strut between the walls is lost and the defect is large.',ev:'In 102 orbits treated this way, 101 had a normal eye position and full movement. Loss of the strut was not a risk factor overall. The one failure had lost it completely.'},
+ big:{n:'Large, no posterior ledge',use:'fms',v:'Preformed titanium, with a smooth cover',why:'Foil bends and has nothing to rest on at the back. A shaped plate is fixed in front and restores the curve behind the eye.',swap:'A coated titanium plate gives the same support with a smoother surface.',ev:'In 464 implants, bare preformed plates had no more complications than coated ones, although they were used in more complex fractures. In cadavers, shaped plates restored volume well.'},
+ redo:{n:'Tethered after mesh',use:'f',v:'Remove the mesh and use SupraFOIL',why:'Scar has grown through the holes. Freeing it without a smooth barrier lets it form again.',swap:'If the wall still needs support, place a new shaped plate under a smooth sheet.',ev:'Seven patients had mesh replaced with 0.4 mm foil. Diplopia that mattered clinically resolved in all seven.'}};
+let im='floor',ik='foil';
+function showImp(){const x=IM[im],u=x.use,mesh=ik==='mesh',f=u.includes('f'),m=u.includes('m'),s=u.includes('s');
+  $('iPick').innerHTML=Object.entries(IM).map(([a,b])=>`<button type="button" data-m="${a}" aria-pressed="${a===im}">${b.n}</button>`).join('');
+  const P=f&&m?'M392 300Q300 338 204 296Q150 262 158 130':f?'M392 300Q300 338 196 292':'M196 300Q150 250 158 126',bone=w=>st(w,INK,5);
+  $('iPic').innerHTML=svg(560,440,`Coronal slice through the left orbit, seen from the front. ${x.n}, repaired with ${mesh?'titanium mesh':'smooth foil'}.`,
+   `<path d="M0 100H140V320H0Z" fill="light-dark(#fff,#14161b)" opacity=".6"/><path d="M170 340Q300 380 410 340V440H170Z" fill="light-dark(#fff,#14161b)" opacity=".6"/>
+   <ellipse cx="290" cy="200" rx="142" ry="128" fill="${FAT}" opacity=".5"/><circle cx="290" cy="192" r="76" fill="light-dark(#fff,#d9d5cc)" stroke="${INK}" stroke-width="2"/>${tx(290,198,'Eye','middle','#14161b')}
+   <rect x="180" y="164" width="16" height="58" rx="8" fill="${MUS}"/><rect x="382" y="164" width="16" height="58" rx="8" fill="${MUS}"/><rect x="258" y="88" width="64" height="16" rx="8" fill="${MUS}"/><rect x="258" y="280" width="64" height="15" rx="7" fill="${MUS}"/>
+   ${bone('M150 120Q190 58 300 56Q420 62 436 190Q438 272 404 306')}${m?bone('M150 120V136')+st('M138 170L116 196M132 220L112 250',INK,5):bone('M150 120Q136 230 176 296')}${f?st('M250 352L276 366M308 366L340 352',INK,5)+bone('M404 306L380 318'):bone('M404 306Q300 356 176 296')}${s?'':bone(f&&m?'M170 284L196 312':f?'M176 296L204 312':'M176 296L172 280')}
+   ${mesh?go(P,'light-dark(#5b6472,#c3cad6)',10)+st(P,'light-dark(#fff,#14161b)',4,'stroke-dasharray="1 13"'):go(P,SUT,6)}
+   ${tx(12,130,'Ethmoid')+tx(290,424,'Maxillary sinus','middle')+tx(548,34,'Left orbit','end')}${f?tx(548,404,mesh?'Titanium mesh':'SupraFOIL','end')+ld(470,388,372,312):tx(12,380,mesh?'Titanium mesh':'SupraFOIL')+ld(76,362,166,232)}`)+
+   `<div class="topics" role="group" aria-label="Implant drawn" style="margin:12px 0 0"><button type="button" data-w="foil" aria-pressed="${!mesh}">Draw SupraFOIL</button><button type="button" data-w="mesh" aria-pressed="${mesh}">Draw titanium</button></div><p class="note" style="margin-top:8px">Coronal slice of the patient's left orbit. ${s?'The bone edges are missing at the corner and behind. ':''}${mesh?'Bare mesh has holes, and scar can grow through them.':'The sheet is smooth and has no holes, but it needs bone to rest on.'}</p>`;
+  $('iInfo').innerHTML=`<h2>${x.v}</h2><h3>Why</h3><p style="max-width:62ch">${x.why}</p><h3 style="margin-top:16px">When to change</h3><p style="max-width:62ch">${x.swap}</p><h3 style="margin-top:16px">Evidence</h3><p style="max-width:62ch">${x.ev}</p>`}
+$('iPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;im=b.dataset.m;ik=im==='big'?'mesh':'foil';showImp();$('iPick').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+$('iPic').onclick=e=>{const b=e.target.closest('button');if(!b)return;ik=b.dataset.w;showImp();$('iPic').querySelector('[aria-pressed=true]').focus({preventScroll:true})};showImp();
+$('iTab').innerHTML='<thead><tr><th scope="col">Point</th><th scope="col">SupraFOIL</th><th scope="col">Titanium mesh or plate</th></tr></thead><tbody>'+[
+ ['Surface','Smooth, without holes. Tissue glides over it, and a capsule forms around it.','Bare mesh is porous. Scar can grow through and tether muscle or lid.'],
+ ['Strength','Flexible, and needs firm bone around the hole.','Holds its shape over a large hole and can be cantilevered from the front.'],
+ ['Shape and volume','Follows a gentle curve but cannot rebuild a lost bulge behind the eye.','Preformed plates copy the normal curve of the floor and medial wall.'],
+ ['Insertion','Easy to cut and slide through a small incision.','Edges catch fat. It needs wider exposure and careful seating.'],
+ ['Fixation','None, or one screw behind the rim.','Screws at or behind the rim.'],
+ ['On CT','Hard to see.','Easy to see, so its position can be checked.'],
+ ['Early results','Complications in 1.7% of 181 patients. In another series, 4 of 227 implants were removed.','In 195 bare preformed plates, complications and repeat surgery were no commoner than with 269 coated ones.'],
+ ['Typical late problem','Bleeding, infection or a cyst in the capsule, sometimes after many years.','Adherence, with diplopia or lower lid retraction. Fistula is rare.'],
+ ['Removal','Quick, through a small cut.','Difficult once tissue has grown through.'],
+ ['Children','59 orbits repaired, average age 12 years, with 2 complications and no lasting harm.','Used less often. One review found only 6 children with metal implants.']].map(r=>`<tr><td>${r[0]}</td><td data-h="SupraFOIL: ">${r[1]}</td><td data-h="Titanium: ">${r[2]}</td></tr>`).join('')+'</tbody>';
+refs('iRefs',[['Park 2008','10.1097/IOP.0b013e31817e0fe0','SupraFOIL, each fixed with a screw, 181 patients'],['Nunery 2008','10.1097/IOP.0b013e3181788de8','one curved sheet for floor and medial wall, 102 orbits'],['Campbell 2022','10.1016/j.amjoto.2021.103229','wraparound sheet for isolated floor fractures, 80 patients'],['Prendes 2019','10.1016/j.amjoto.2019.04.008','unfixed nylon sheets, 227 patients'],['Timoney 2014','10.1097/IOP.0000000000000051','nylon foil in children, 59 orbits'],['Custer 2003','10.1097/00002341-200301000-00008','late complications of Supramid, 41 patients'],['Jaru-Ampornpan 2019','10.1080/01676830.2019.1639771','late bleeding on warfarin, one patient'],['Liu 2015','10.1097/IOP.0000000000000378','removing nylon foil, 9 patients'],['Peng 2017','10.1016/j.jcms.2016.11.020','bare preformed or coated titanium, 464 implants'],['Seen 2021','10.1177/1943387520939032','implants chosen by fracture type, 307 orbits'],['Strong 2013','10.1177/0194599813481430','preformed or hand-bent mesh, 30 cadaver orbits'],['Balaji 2019','10.4103/ams.ams_45_19','bare or coated mesh and diplopia, 44 patients'],['Lee 2009','10.1097/IOP.0b013e3181929b6e','adherence to titanium, 10 patients'],['Kersey 2013','10.3109/01676830.2012.736597','adherence to titanium mesh, 10 patients'],['Shah 2018','10.1016/j.amjoto.2017.08.008','restricted movement after repair, 10 patients'],['Hasanov 2024','10.1097/SCS.0000000000010143','timing and prevention of adherence syndrome'],['Zhang 2025','10.1186/s12886-025-04526-6','late fistula, 8 patients, 2 with titanium mesh'],['Chen 2026','10.3390/cmtr19010012','implants in children, 562 patients']]);
+
+}
+function route(){const h=({'#hess':'#hess','#socket':'#socket','#dcr':'#dcr','#levator':'#levator','#canthus':'#canthus','#implants':'#implants'})[location.hash]||'#learn';$('vSock').hidden=h!=='#socket';$('vDcr').hidden=h!=='#dcr';$('vLev').hidden=h!=='#levator';$('vCan').hidden=h!=='#canthus';$('vImp').hidden=h!=='#implants';$('vHess').hidden=h!=='#hess';$('vLearn').hidden=h!=='#learn';
   document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
