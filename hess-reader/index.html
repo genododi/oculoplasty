@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hess chart reader</title>
+<meta name="claude:search" content="An interactive Hess chart reader for orbital fracture and strabismus work. Enter each muscle's over- or underaction, see both eyes' fields drawn, swap the eyes to test for a labelling error, and check whether the chart fits the fracture. Shows next steps after an orbital implant and copies a text summary. Left eye on red, right eye on blue.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--ink:light-dark(#14161b,#eef0f4);--soft:light-dark(#50545e,#b3b8c4);--line:light-dark(#c9ccd3,#3b404b);
+--lf:light-dark(#fbdcdc,#3a1519);--lk:light-dark(#b0101e,#ff9a9d);--rf:light-dark(#d6e5f8,#122a47);--rk:light-dark(#0b4a94,#8fc1ff);--box:light-dark(#fff,#181b21);--key:light-dark(#14161b,#eef0f4);--on:light-dark(#fff,#101216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:20px;line-height:1.2}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin-bottom:14px;text-wrap:balance}
+h3{font-size:18px;line-height:1.25}
+.wrap{max-width:1240px;margin:auto;padding-inline:20px}
+header .wrap{padding-block:20px 24px;display:grid;gap:16px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+#verdict{font-size:clamp(28px,4.4vw,46px);line-height:1.06;font-weight:700;max-width:24ch;text-wrap:balance}
+#about{color:var(--soft);max-width:70ch}
+label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+select,input,button{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--box);color:var(--ink);padding:6px 12px;width:100%}
+button{width:auto;cursor:pointer;font-weight:700}
+button[aria-pressed=true],#copy{background:var(--key);color:var(--on);border-color:var(--key)}
+:focus-visible{outline:3px solid var(--rk);outline-offset:2px}
+.eyes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.eye{padding:22px 20px 26px;display:grid;gap:14px;justify-items:center;align-content:start}
+.eye>*{width:100%;max-width:560px}
+#eyeL{background:var(--lf);--k:var(--lk)}#eyeR{background:var(--rf);--k:var(--rk)}
+.eye h3{color:var(--k);font-size:22px}
+.eye svg{display:block;aspect-ratio:1}
+.six{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.six label,.areas label{color:var(--ink)}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px}
+.step button{padding:0;width:44px}
+.step input{border-radius:0;border-inline:0;text-align:center;padding:4px;appearance:textfield;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{display:none}
+.step button:first-child{border-radius:6px 0 0 6px}.step button:last-child{border-radius:0 6px 6px 0}
+.under{font-weight:700;color:var(--k)}
+.note{font-size:14px;color:var(--soft)}
+section{padding-block:clamp(32px,5vw,60px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,5vw,72px)}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px}
+dt{color:var(--soft)}dd{margin:0;font-weight:700}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+#fit{display:grid;gap:14px;list-style:none;padding:0}
+#fit li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding-top:14px}
+#fit b{line-height:1.35}
+#fit .no b{color:var(--lk)}#fit .yes b{color:var(--rk)}
+#plan{padding-inline-start:1.3em;display:grid;gap:12px;max-width:70ch}
+.time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin-block:14px;border-top:4px solid var(--rk)}
+.time li{padding-top:10px;font-weight:700}
+.alert{background:var(--lk);color:light-dark(#fff,#240508)}
+.alert .wrap{padding-block:26px;display:grid;gap:8px}
+.alert p{max-width:78ch}
+footer{padding-block:28px 48px;color:var(--soft);font-size:14px}
+footer p{max-width:80ch;margin-bottom:8px}
+@media(max-width:700px){.eyes,.two{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:repeat(2,minmax(0,1fr))}.tools,.tools label{width:100%}.tools button{flex:1}}
+@media(max-width:420px){.form{grid-template-columns:minmax(0,1fr)}.time{font-size:14px}#fit li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="bar"><h1>Hess chart reader</h1>
+    <div class="tools">
+      <label for="preset">Chart<select id="preset"></select></label>
+      <button id="swap" type="button" aria-pressed="false">Swap eyes</button>
+      <button id="copy" type="button">Copy summary</button>
+    </div></div>
+  <p id="verdict" aria-live="polite"></p>
+  <p id="about"></p>
+</div></header>
+
+<main>
+<div class="eyes">
+  <div class="eye" id="eyeL"></div>
+  <div class="eye" id="eyeR"></div>
+</div>
+
+<section><div class="wrap two">
+  <div><h2>What the chart shows</h2><dl id="read"></dl></div>
+  <div><h2>Most likely pattern</h2><h3 id="pat"></h3><p id="why" style="margin-top:8px"></p>
+    <label for="ext" style="margin-top:18px;max-width:260px">Extorsion in downgaze (degrees)<input id="ext" type="number" min="0" max="30"></label></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Does it fit the fracture?</h2>
+  <div class="form" id="form"></div>
+  <ul id="fit"></ul>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap two">
+  <div><h2>What to do next</h2><ol id="plan"></ol></div>
+  <div><h2>Follow-up after repair</h2>
+    <ol class="time"><li>1–2 weeks</li><li>6 weeks</li><li>3 months</li><li>6 months</li></ol>
+    <p>At each visit: Hess, field of binocular single vision, ductions and exophthalmometry. Use prisms or occlusion for diplopia in the meantime.</p>
+    <p style="margin-top:12px">If the deficit is paretic, strabismus surgery usually waits until measurements have been stable for about 6 months.</p></div>
+</div></section>
+
+<div class="alert"><div class="wrap">
+  <h3>Same-day emergency</h3>
+  <p>Falling vision, a new RAPD, severe pain or rapidly increasing proptosis after orbital surgery: assess for haemorrhage or compartment syndrome. Do not delay decompression for imaging.</p>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <p>For clinicians. This is a rule-based aid and is not a validated diagnostic device. The cut-offs are working rules: 3° for a meaningful underaction, 10 percentage points for a field-size difference, 5° for supportive extorsion. Hess alone cannot reliably separate paresis from restriction.</p>
+  <p>The plots are redrawn from the muscle values and are schematic. The example chart is constructed and is not a patient.</p>
+  <p>Do not add patient identifiers. Entries stay in this browser.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Values are held by gaze position [up-left, up-right, left, right, down-left, down-right].
+// Yoke muscles share a position, so exchanging the two arrays is exactly an eye swap.
+const M={L:['SR','IO','LR','MR','IR','SO'],R:['IO','SR','MR','LR','SO','IR']};
+const FULL={SR:'superior rectus',IR:'inferior rectus',MR:'medial rectus',LR:'lateral rectus',SO:'superior oblique',IO:'inferior oblique'};
+const NAME={L:'left',R:'right'}, other={L:'R',R:'L'};
+const cap=s=>s[0].toUpperCase()+s.slice(1), sg=v=>v==null?'not plotted':(v>0?'+':v<0?'−':'')+Math.abs(v)+'°';
+const none={side:'',wall:'medial',implant:'none',fdt:'unknown',timing:'pre',now:'unknown'};
+const P={
+ m:{n:'Example: left medial rectus entrapment',about:'A constructed teaching example of what a trapped left medial rectus should look like. Not a patient.',
+   L:[0,0,-11,-4,0,0],R:[0,0,8,3,0,0],aL:70,aR:124,ext:0,...none,side:'L'},
+ n:{n:'Blank chart',about:'All muscles at zero. Enter your own values.',L:[0,0,0,0,0,0],R:[0,0,0,0,0,0],aL:100,aR:100,ext:0,...none}
+};
+const F=[['side','Fractured orbit',[['','None entered'],['L','Left'],['R','Right']]],
+ ['wall','Wall',[['medial','Medial'],['floor','Floor'],['both','Medial and floor']]],
+ ['implant','Implant covers',[['none','No implant'],['medial','Medial wall only'],['floor','Floor only'],['both','Medial wall and floor']]],
+ ['fdt','Forced duction at end',[['unknown','Not known'],['free','Negative (free)'],['tight','Positive (restricted)']]],
+ ['timing','This Hess was done',[['pre','Before surgery'],['post','After surgery']]],
+ ['now','Fails to depress today',[['unknown','Not examined yet'],['L','Left eye'],['R','Right eye'],['none','Neither eye']]]];
+const make=k=>({...structuredClone(P[k]),key:k,swapped:false});
+const KEY='hess-reader-1';
+let s=make('m');
+
+const under=v=>Math.max(0,-(v??0));
+function motions(e,a){const h=e==='L'?[a[2],a[3]]:[a[3],a[2]];
+  return{elevation:Math.max(under(a[0]),under(a[1])),depression:Math.max(under(a[4]),under(a[5])),abduction:under(h[0]),adduction:under(h[1])}}
+function analyse(s){
+  const sum=e=>s[e].reduce((t,v)=>t+under(v),0), gap=s.aL-s.aR;
+  const byArea=Math.abs(gap)>=10?(gap<0?'L':'R'):null, byMus=Math.abs(sum('L')-sum('R'))>=3?(sum('L')>sum('R')?'L':'R'):null;
+  const eye=byArea||byMus, clash=!!(byArea&&byMus&&byArea!==byMus), r={eye,clash,dir:null};
+  if(!eye)return r;
+  r.mo=motions(eye,s[eye]);
+  const [dir,size]=Object.entries(r.mo).sort((x,y)=>y[1]-x[1])[0];
+  if(size<3)return r;
+  const i=s[eye].reduce((b,v,j)=>under(v)>under(s[eye][b])?j:b,0);
+  return Object.assign(r,{dir,size,i,mus:M[eye][i],yoke:M[other[eye]][i],yv:s[other[eye]][i]});
+}
+function pattern(s,r){
+  if(!r.eye||!r.dir)return['No clear deficit','No underaction reaches 3°, or the two eyes are too alike to separate.'];
+  const E=cap(NAME[r.eye]), v=m=>s[r.eye][M[r.eye].indexOf(m)]??0, so=v('SO'), ir=v('IR');
+  if(r.dir==='depression'){
+    if(so<=ir&&s.ext>=5)return[E+' superior oblique (IV nerve) palsy','The superior oblique is the weakest muscle and there is '+s.ext+'° of extorsion in downgaze. Do a head tilt test and double Maddox rod.'+(s.ext>=10?' Extorsion this large means a masked bilateral palsy should be excluded.':'')];
+    if(so<=-5&&ir<=-5&&Math.abs(so-ir)<=4)return[E+' depression deficit, probably inferior rectus','Both depressors are weak, but torsion is small, which makes an isolated superior oblique palsy less likely.'+(r.mo.elevation<3?' Preserved elevation is against classic inferior rectus entrapment.':'')+' Mechanical restriction of depression is the main alternative.'];
+    return ir<so?[E+' inferior rectus underaction','Paresis, muscle injury or restriction of depression could each cause this. Forced duction and force generation tests help separate them.']
+      :[E+' superior oblique underaction','Torsion does not add support here, so confirm with a head tilt test and double Maddox rod.'];
+  }
+  if(r.dir==='elevation')return[E+' elevation deficit','Consider a tethered inferior rectus, as in a floor fracture, or weakness of the elevators. Forced duction helps separate them.'];
+  if(r.dir==='abduction')return[E+' abduction deficit','Consider a tethered medial rectus or lateral rectus (VI nerve) weakness. A positive forced duction favours restriction.'];
+  return[E+' adduction deficit','Consider medial rectus weakness or injury. A trapped medial rectus can limit adduction as well as abduction.'];
+}
+const horiz=d=>d==='abduction'||d==='adduction';
+const swapState=s=>({...s,L:s.R,R:s.L,aL:s.aR,aR:s.aL});
+const dirFits=(s,r)=>s.wall==='both'||(s.wall==='medial')===horiz(r.dir);
+function fit(s,r){
+  if(!s.side)return{ok:null,head:null,rows:[['','Fracture','Choose the fractured orbit to compare it with the chart.']]};
+  if(!r.dir)return{ok:null,head:'No clear deficit to match to the fracture',rows:[['','Chart','There is no clear deficit to compare.']]};
+  const rows=[],sideOK=r.eye===s.side,dirOK=dirFits(s,r),w={medial:'medial wall',floor:'floor',both:'medial wall and floor'}[s.wall];
+  rows.push([sideOK?'yes':'no',sideOK?'Side fits':'Wrong side','The fracture is '+NAME[s.side]+' and the affected eye on the chart is the '+NAME[r.eye]+'.']);
+  const fm=motions(s.side,s[s.side]),hz=Math.max(fm.abduction,fm.adduction);
+  rows.push([dirOK?'yes':'no',dirOK?'Direction fits':'Wrong direction',dirOK?'The main deficit is '+r.dir+', which a '+w+' fracture can cause.'
+    :'The main deficit is '+r.dir+'. '+(s.wall==='medial'?'A trapped medial rectus should mainly limit horizontal movement.'+(hz<3?' The '+NAME[s.side]+' eye shows no meaningful abduction or adduction deficit.':''):'A floor fracture should mainly limit vertical movement.')]);
+  if(!sideOK){const t=swapState(s),q=analyse(t),m=motions(s.side,t[s.side]),h=m.abduction>=m.adduction?'abduction':'adduction';
+    rows.push(['','If eyes swapped',q.eye!==s.side?'Swapping the eyes does not move the deficit to the fractured side.':dirFits(t,q)?'The chart would fit. Check the goggles and labels.':s.wall==='medial'&&m[h]>=3?'The horizontal part would fit, with '+NAME[s.side]+' '+h+' down '+m[h]+'°. The '+q.dir+' deficit would move to the '+NAME[s.side]+' eye and still not be explained by the medial wall.':'The side would fit, but the '+q.dir+' deficit would still not be explained.'])}
+  return{ok:sideOK&&dirOK,rows,head:sideOK&&dirOK?'This chart fits a '+NAME[s.side]+' '+w+' fracture':'This chart does not fit a '+NAME[s.side]+' '+w+' fracture'};
+}
+function plan(s,r,f){
+  const p=[],op=s.implant!=='none'||s.fdt!=='unknown';
+  if(f.ok===false&&r.eye!==s.side)p.push('Match the name and test date on the chart to the surgical record, and check the red-green goggles and eye labels.');
+  if(r.dir)p.push('Examine ductions in each eye separately, especially '+r.dir+', with a cover test in nine positions.');
+  if(op&&s.timing==='pre')p.push('Repeat the Hess now. It rechecks the first chart and gives a postoperative baseline.');
+  if(s.timing==='post')p.push('Compare with the preoperative Hess. If the deficit is new or worse, get a prompt CT to look for tissue caught by the implant, implant displacement, residual entrapment or haematoma.');
+  if(s.side&&s.wall==='medial'&&r.dir&&!horiz(r.dir))p.push('Review the preoperative CT for the '+NAME[s.side]+' floor, inferomedial strut and inferior rectus.'+(s.implant==='medial'?' A medial-only implant would not treat a floor defect.':'')+(r.eye!==s.side?' Look for injury to the '+NAME[r.eye]+' orbit too.':''));
+  if(s.fdt==='free')p.push('The negative forced duction is reassuring if it was done after the release. It favours paresis for any remaining deficit, but only in the directions tested.');
+  if(s.fdt==='tight')p.push('A positive forced duction suggests remaining restriction. Get a CT and consider early re-exploration.');
+  if(s.fdt==='unknown'&&r.dir)p.push('Do forced duction and force generation tests to separate restriction from paresis.');
+  if(s.now==='none')p.push('Depression is full in both eyes today. If the chart showed a depression deficit, it was probably wrong or the deficit has recovered, so follow up as for a routine repair.');
+  else if(s.now!=='unknown')p.push(s.side&&s.now!==s.side?'The '+NAME[s.now]+' eye fails to depress, on the side without the fracture. Do a head tilt test, check torsion, and look for orbital or head injury. The '+NAME[s.side]+' repair will not correct it.'
+    :'The '+NAME[s.now]+' eye fails to depress. Suspect inferior rectus paresis or a missed floor component. Observe with serial Hess charts, but get a CT if it is new, worse or restrictive.');
+  if(s.implant!=='none')p.push('Tell the radiologist a nylon foil is in place, as it can be hard to see on CT. Warn the patient that haemorrhage or infection around it can occur years later, with new proptosis, swelling or diplopia.');
+  if(!p.length)p.push('Enter muscle values to get suggested steps.');
+  return p;
+}
+
+const D=Math.PI/180,K=150/Math.tan(33*D);
+const xy=(x,y)=>[180+K*Math.tan(x*D)/Math.cos(y*D),180-K*Math.tan(y*D)/Math.cos(x*D)];
+const path=pts=>pts.map((q,i)=>(i?'L':'M')+q.map(n=>n.toFixed(1)).join(' ')).join('');
+const range=[-30,-25,-20,-15,-10,-5,0,5,10,15,20,25,30];
+function draw(e){
+  const a=[...s[e]];[[0,1],[2,3],[4,5]].forEach(([i,j])=>{a[i]??=a[j]??0;a[j]??=a[i]});
+  const at=(x,y)=>{const u=(x+25)/50,t=(y+25)/50;
+    return[x-a[2]*(1-u)+a[3]*u, y+(a[0]*(1-u)+a[1]*u)*t-(a[4]*(1-u)+a[5]*u)*(1-t)].map(v=>Math.max(-42,Math.min(42,v)))};
+  const ring=(n,f)=>path([[-1,1],[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]].map(([x,y])=>xy(...f(x*n,y*n))));
+  const same=(x,y)=>[x,y];
+  let g=range.map(v=>path(range.map(w=>xy(v,w)))+path(range.map(w=>xy(w,v)))).join('');
+  const pos=[[12,18,'start'],[348,18,'end'],[4,176,'start'],[356,176,'end'],[12,352,'start'],[348,352,'end']];
+  return`<svg viewBox="0 0 360 360" role="img" aria-label="${NAME[e]} eye field, redrawn from the muscle values"><rect width="360" height="360" rx="4" fill="var(--box)"/>
+  <path d="${g}" fill="none" stroke="var(--line)" stroke-width=".7"/>
+  <path d="${ring(15,same)+ring(25,same)}" fill="none" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <path d="${ring(25,at)}" fill="var(--k)" fill-opacity=".09" stroke="var(--k)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="${ring(15,at)+path([xy(...at(-15,0)),xy(...at(0,0)),xy(...at(15,0))])+path([xy(...at(0,15)),xy(...at(0,0)),xy(...at(0,-15))])}" fill="none" stroke="var(--k)" stroke-width="2.2" stroke-linejoin="round"/>
+  ${pos.map((q,i)=>`<text x="${q[0]}" y="${q[1]}" text-anchor="${q[2]}" font-size="14" font-weight="700" fill="var(--ink)" stroke="var(--box)" stroke-width="4" paint-order="stroke">${M[e][i]}</text>`).join('')}</svg>`;
+}
+const stepper=(id,lab,v,attr)=>`<label for="${id}"><span id="t${id}">${lab}</span><span class="step"><button type="button" data-t="${id}" data-d="-1" aria-label="Lower ${lab}">−</button><input id="${id}" type="number" ${attr} value="${v??''}" placeholder="–"><button type="button" data-t="${id}" data-d="1" aria-label="Raise ${lab}">+</button></span></label>`;
+function build(){
+  for(const e of'LR')$('eye'+e).innerHTML=`<h3>${cap(NAME[e])} eye</h3><div id="p${e}"></div><div class="six">${M[e].map((m,i)=>stepper(e+i,cap(FULL[m]),s[e][i],'min="-30" max="30"')).join('')}</div>
+   <div class="areas">${stepper('a'+e,'Outer field area (%)',s['a'+e],'min="0" max="300"')}</div><p class="note">Minus is underaction, plus is overaction. Leave blank if it ran off the chart.</p>`;
+  $('form').innerHTML=F.map(([k,l,o])=>`<label for="${k}">${l}<select id="${k}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`).join('');
+  F.forEach(([k])=>$(k).value=s[k]);$('ext').value=s.ext;$('preset').value=s.key;
+  $('swap').setAttribute('aria-pressed',s.swapped);show();
+}
+function facts(r){
+  const f=[['Affected eye',r.eye?cap(NAME[r.eye])+(r.clash?', but field size and muscle values disagree':''):'Not clear'],['Outer field','Left '+s.aL+'%, right '+s.aR+'%']];
+  if(r.dir)f.push(['Main deficit',cap(r.dir)+', '+r.size+'°'],['Weakest muscle',cap(NAME[r.eye])+' '+FULL[r.mus]+' '+sg(s[r.eye][r.i])],['Its yoke',cap(NAME[other[r.eye]])+' '+FULL[r.yoke]+' '+sg(r.yv)]);
+  return f;
+}
+const about=()=>(s.swapped?'Eyes swapped to test for a goggle or labelling error. ':'')+(s.edited?'Values edited from: '+P[s.key].n+'.':P[s.key].about);
+function show(){
+  const r=analyse(s),[pt,why]=pattern(s,r),f=fit(s,r);
+  $('verdict').textContent=f.head||pt;$('about').textContent=about();
+  $('pL').innerHTML=draw('L');$('pR').innerHTML=draw('R');
+  for(const e of'LR')s[e].forEach((v,i)=>$('t'+e+i).className=v!=null&&v<=-3?'under':'');
+  $('read').innerHTML=facts(r).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+  $('pat').textContent=pt;$('why').textContent=why;
+  $('fit').innerHTML=f.rows.map(x=>`<li class="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></li>`).join('');
+  $('plan').innerHTML=plan(s,r,f).map(x=>`<li>${x}</li>`).join('');
+  try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}
+}
+function summary(){
+  const r=analyse(s),[pt,why]=pattern(s,r),f=fit(s,r),row=e=>cap(NAME[e])+': '+M[e].map((m,i)=>m+' '+sg(s[e][i])).join(', ');
+  return['HESS CHART SUMMARY'+(s.swapped?' (eyes swapped as a test)':''),row('L'),row('R'),'',...facts(r).map(x=>x.join(': ')),'Extorsion in downgaze: '+s.ext+'°','','Pattern: '+pt+'. '+why,'',
+    ...F.map(([k,l,o])=>l+': '+o.find(x=>x[0]===s[k])[1]),'',...(f.head?[f.head+'.']:[]),...f.rows.map(x=>x[1]+': '+x[2]),'','Next steps:',...plan(s,r,f).map((x,i)=>(i+1)+'. '+x),'','Rule-based aid. Confirm against the original chart and clinical examination.'].join('\n');
+}
+function read(el){
+  const id=el.id,num=el.value===''?null:Math.max(+el.min,Math.min(+el.max,+el.value));
+  if(/^[LR]\d$/.test(id))s[id[0]][+id[1]]=num;
+  else if(id==='aL'||id==='aR')s[id]=num??100;
+  else if(id==='ext')s.ext=num??0;
+  else if(F.some(x=>x[0]===id)){s[id]=el.value;s.edited=true;return show()}
+  else return;
+  s.edited=true;show();
+}
+$('preset').innerHTML=Object.entries(P).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+document.addEventListener('input',ev=>{if(ev.target.id==='preset'){s=make(ev.target.value);build()}else read(ev.target)});
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.t){const el=$(b.dataset.t),big=/^a/.test(el.id)?5:1;el.value=Math.max(+el.min,Math.min(+el.max,(+el.value||0)+big*b.dataset.d));read(el)}
+  if(b.id==='swap'){s={...swapState(s),swapped:!s.swapped};build()}
+  if(b.id==='copy'){try{await navigator.clipboard.writeText(summary());b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy summary',1800)}
+});
+function start(d){
+  try{d=d?.key?d:JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(d&&P[d.key]&&d.L?.length===6&&d.R?.length===6)s={...make(d.key),...d};
+  build();
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>s);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
