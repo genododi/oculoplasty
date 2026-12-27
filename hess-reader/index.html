@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hess chart reader</title>
-<meta name="claude:search" content="A teaching tool with three sections. The Learn tab has a guided chart-reading lesson, quizzes with explained answers and key terms. The Hess chart reader redraws both eyes from muscle values, names the likely pattern and checks it against an orbital fracture. The socket section takes findings from an anophthalmic socket and suggests dermis fat graft or fat injection, with a labelled diagram and cited evidence. Both copy a text summary.">
+<meta name="claude:search" content="A teaching tool with four sections. The Learn tab has a guided chart-reading lesson, quizzes with explained answers and key terms. The Hess chart reader redraws both eyes from muscle values, names the likely pattern and checks it against an orbital fracture. The socket section takes findings from an anophthalmic socket and suggests dermis fat graft or fat injection, with a labelled diagram and cited evidence. Both copy a text summary. The DCR section compares four incision positions on a diagram, with placement steps and cited evidence.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--ink:light-dark(#14161b,#eef0f4);--soft:light-dark(#50545e,#b3b8c4);--line:light-dark(#c9ccd3,#3b404b);
@@ -105,15 +105,17 @@ nav a[aria-current=page]{border-color:currentColor}
 .refs{padding-inline-start:1.6em;display:grid;gap:6px;font-size:15px}.refs a,.ev a{color:var(--rk)}
 .ev{padding-inline-start:1.2em;display:grid;gap:10px;max-width:72ch}
 @media(max-width:700px){.vs{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:110px minmax(0,1fr)}}
+#vDcr{background:light-dark(#dcefe8,#10261f)}#vDcr footer{background:var(--bg)}nav a{white-space:nowrap}
+@media(max-width:400px){nav .wrap{padding-inline:2px;gap:0;justify-content:space-between}nav a{padding-inline:6px}}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap"><a href="#learn">Learn</a><a href="#hess">Hess chart</a><a href="#socket">Socket</a></div></nav>
+<nav aria-label="Sections"><div class="wrap"><a href="#learn">Learn</a><a href="#hess">Hess chart</a><a href="#socket">Socket</a><a href="#dcr">DCR</a></div></nav>
 <div id="vLearn">
 <header><div class="wrap">
-  <h1>Learn Hess charts, socket surgery and nanofat</h1>
+  <h1>Learn Hess charts, socket surgery, nanofat and DCR</h1>
   <p>Work through the chart, then test yourself. By the end you should be able to:</p>
-  <ul class="goals"><li>find the affected eye, the weak muscle and its yoke on a Hess chart</li><li>tell a likely paresis from a likely restriction, and say how you would confirm it</li><li>choose between a dermis fat graft and fat injection, and place the graft correctly</li><li>explain what nanofat can and cannot do around the eye</li></ul>
+  <ul class="goals"><li>find the affected eye, the weak muscle and its yoke on a Hess chart</li><li>tell a likely paresis from a likely restriction, and say how you would confirm it</li><li>choose between a dermis fat graft and fat injection, and place the graft correctly</li><li>explain what nanofat can and cannot do around the eye</li><li>place an external DCR incision and say when to choose another route (<a href="#dcr" style="color:var(--rk)">DCR tab</a>)</li></ul>
 </div></header>
 <main>
 <section style="padding-top:8px"><div class="wrap two">
@@ -164,7 +166,7 @@ nav a[aria-current=page]{border-color:currentColor}
   <dt>Dermis fat graft</dt><dd>Skin without its epidermis, moved with the fat beneath it. The dermis adds lining and the fat adds volume.</dd>
 </dl></div></section>
 </main>
-<footer><div class="wrap"><p>For education. All charts on this page are constructed and are not patients. Real charts are often less clear, so confirm every reading by examining the patient. Sources for the socket questions are listed on the Socket tab, and those for nanofat below its lesson.</p></div></footer>
+<footer><div class="wrap"><p>For education. All charts on this page are constructed and are not patients. Real charts are often less clear, so confirm every reading by examining the patient. Sources for the socket questions are listed on the Socket tab, those for DCR on the DCR tab, and those for nanofat below its lesson.</p></div></footer>
 </div>
 <div id="vHess" hidden>
 <header><div class="wrap">
@@ -321,6 +323,32 @@ nav a[aria-current=page]{border-color:currentColor}
   <h3 style="color:var(--ink);margin-bottom:8px">References, from PubMed</h3><ol class="refs" id="sRefs"></ol>
   <p style="margin-top:16px">For clinicians. The suggestions are simple rules drawn from these papers, mostly read as abstracts, and from general practice. This is not a validated decision tool. Do not add patient identifiers. Entries stay in this browser.</p>
 </div></footer>
+</div>
+
+<div id="vDcr" hidden>
+<main><section style="padding-top:26px"><div class="wrap">
+  <h1>DCR: where to place the incision</h1>
+  <p style="max-width:70ch;margin-top:8px">Choose an incision to see where it goes and what it costs. For most adults having an external DCR, start with the tear trough incision.</p>
+  <div class="topics" id="dPick" role="group" aria-label="Incision" style="margin-block:18px 22px"></div>
+  <div class="two"><div id="dPic"></div><div id="dInfo" aria-live="polite"></div></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap two">
+  <div><h2>Placing a tear trough incision</h2><ol class="ev">
+    <li><b>Mark first.</b> Local anaesthetic swells the skin and hides the crease.</li>
+    <li><b>Feel three landmarks:</b> the medial canthal tendon, the anterior lacrimal crest and the inferior orbital rim.</li>
+    <li><b>Stay below the tendon.</b> A cut that runs up across the hollow of the canthus can contract into a web.</li>
+    <li><b>Cut skin only,</b> then look for the angular vein. Retract it, or cauterise it if it is in the way.</li>
+    <li><b>Spread the orbicularis</b> along its fibres down to bone. Cut the periosteum just in front of the crest.</li>
+    <li><b>Close in layers</b> without tension. Suturing the periosteum and lacrimal diaphragm gave less scarring in one study.</li></ol></div>
+  <div><h2>When to change the plan</h2><ul class="ev">
+    <li><b>Lax lower lid:</b> avoid the lower lid skin incision, because the punctum may turn out.</li>
+    <li><b>Young patient, darker skin or keloids:</b> consider endonasal DCR, which leaves no skin scar.</li>
+    <li><b>Acute dacryocystitis:</b> settle the infection first, and do not cut through inflamed skin.</li>
+    <li><b>Possible sac tumour,</b> such as a mass above the tendon or bloody tears: do not do a routine DCR. Image and biopsy first.</li></ul>
+    <h3 style="margin-top:24px">Tell the patient</h3><p style="margin-top:8px;max-width:62ch">The eye may not close or blink fully for a while, because small facial nerve branches cross this area. It happened in 16 of 215 patients and usually recovered within months. Three still had a weak blink when last seen.</p></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Sources, from PubMed</h2><ol class="refs" id="dRefs"></ol></div></section></main>
+<footer><div class="wrap"><p>For clinicians. The papers were read as abstracts, and most are small. The placement steps and the distances of 8 and 10 mm are standard surgical teaching, not findings from these papers. The diagram is approximate, and anatomy varies.</p></div></footer>
 </div>
 
 <script>
@@ -553,7 +581,14 @@ const QA={
   ['How large are nanofat particles?',['About half a millimetre','About 50 nanometres','About 5 micrometres','About 3 millimetres'],'They are about 0.4 to 0.6 mm. The name describes a finely broken-up fat, not a nanoparticle.'],
   ['Which statement about nanofat for scars is best supported?',['Early results favour it, but certainty is low','It is proven to last for years','It has been shown not to work','It works only in burns'],'Trials found better scars at about 6 months. A 2026 review rated certainty low, and very low for longer-term benefit.'],
   ['No case of blindness from nanofat was found in the literature search. What should you tell the patient?',['The risk is probably small but cannot be excluded','There is no risk to vision','Blindness happens only with hyaluronic acid','Fine particles cannot enter an artery'],'Absence of reports in small studies does not prove safety. Injected fat is a known cause of blindness, so take the same precautions.']]};
-const TOP={chart:'Name the pattern',hess:'Hess principles',sock:'Socket surgery',nano:'Nanofat'};
+QA.dcr=[
+  ['Where does a tear trough incision for DCR begin?',['Just below the medial canthal tendon','Well above the tendon','At the lateral canthus','At the wing of the nose'],'It then runs down and outwards in the crease for 10 to 15 mm. Staying below the tendon avoids a web.'],
+  ['Which vessel is most at risk under the skin beside the inner canthus?',['Angular vein','Supraorbital artery','Infraorbital artery','Central retinal vein'],'It usually lies about 8 mm medial to the canthus. Cut skin only, then find it.'],
+  ['Why mark the skin before injecting local anaesthetic?',['The swelling hides the crease','The ink sterilises the skin','The sac moves upwards','It prevents bleeding'],'Once the tissue swells, the tear trough is hard to see and the line can be misplaced.'],
+  ['An elderly patient has a lax lower lid. Which incision is best avoided?',['Lower lid skin incision','Tear trough','Side of the nose','Endonasal route'],'In one series, 3 of 25 patients had mild punctal ectropion, all of them elderly.'],
+  ['The eye does not close fully two weeks after an external DCR. What is the most likely cause?',['Small facial nerve branches were injured','The sac was removed','The levator was cut','The stent is too long'],'This was seen in 16 of 215 patients and usually recovered within months. Protect the cornea meanwhile.'],
+  ['A firm mass sits above the tendon, with bloody tears. What comes next?',['Imaging and biopsy','Routine external DCR','Probing and syringing only','A larger incision'],'These signs suggest a lacrimal sac tumour. A routine DCR could spread it.']];
+const TOP={chart:'Name the pattern',hess:'Hess principles',sock:'Socket surgery',nano:'Nanofat',dcr:'DCR incision'};
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
 const full=t=>t==='chart'?Object.keys(CH).flatMap(c=>[c+'L',c+'R']):QA[t].map((_,i)=>i);
 let z;
@@ -682,7 +717,38 @@ $('sReset').onclick=()=>{k={...S0};buildSock()};
 $('sCopy').onclick=async e=>{const a=advise(k),b=e.currentTarget;
   const x=['ANOPHTHALMIC SOCKET SUMMARY',...SF.map(([i,l,o])=>l+': '+o.find(v=>v[0]===k[i])[1]),'','Suggestion: '+a.h+'. '+a.w,...a.p.map((v,i)=>(i+1)+'. '+v),...(a.g==='dfg'?['','Orientation: dermis faces forward to the prosthesis, fat back into the orbit.','Suturing: fix the recti to the dermal edge and lay conjunctiva over it with interrupted sutures. A purse-string is not a described standard step.']:[]),'','Rule-based aid from small, uncontrolled series. No direct comparison of the two grafts was found.','References (PubMed):',...REFS.map(v=>v[0]+', https://doi.org/'+v[1])].join('\n');
   try{await navigator.clipboard.writeText(x);b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy summary',1800)};
-function route(){const h=({'#hess':'#hess','#socket':'#socket'})[location.hash]||'#learn';$('vSock').hidden=h!=='#socket';$('vHess').hidden=h!=='#hess';$('vLearn').hidden=h!=='#learn';
+// ---------- DCR incision ----------
+const DC={
+ tear:{n:'Tear trough',d:'M210 200Q220 246 272 290',at:'Start just below the medial canthal tendon. Run down and outwards along the crease for 10 to 15 mm.',good:'The scar sits in a natural crease, and the sac is directly beneath.',bad:'The angular vein is close, usually about 8 mm medial to the canthus.',ev:'Patients rated 60 of 72 scars invisible. Surgeons were stricter and rated about a quarter invisible.'},
+ nose:{n:'Side of the nose',d:'M151 186V282',at:'A straight vertical cut about 10 mm medial to the canthus, on the flat side of the nose.',good:'Simple, with wide exposure. It lies medial to the usual line of the angular vein.',bad:'The skin is thicker, so the scar shows more. It can form a web if it runs above the tendon.',ev:'In a small comparison, 2 of 8 nasal scars could not be seen, against 10 of 10 lower lid scars.'},
+ lid:{n:'Lower lid skin',d:'M263 213Q300 234 351 236',at:'Just below the lashes or in the lid crease, over the medial part of the lower lid.',good:'The least visible skin scar in most comparisons.',bad:'Exposure is tighter. The punctum can turn out if the lid is lax.',ev:'In a randomised study, 5% of these scars were cosmetically significant, against 27.5% across both groups. In another series, 3 of 25 patients, all elderly, had mild punctal ectropion.'},
+ conj:{n:'Inside the lid',d:'M256 226Q282 246 322 254',dash:1,at:'Through the conjunctiva of the lower fornix, at its inner end. The dashed line is behind the lid.',good:'No skin scar.',bad:'Exposure is difficult, so be ready to convert.',ev:'Of 25 operations, 6 had to be converted to an external incision.'}};
+const DR=[['Davies 2015','10.1097/IOP.0000000000000302','tear trough, 72 operations'],['Waly 2016','10.4103/0301-4738.182933','randomised, subciliary or vertical, 40 operations. Darker skin scarred more visibly'],['Mjarkesh 2012','10.1016/j.jfo.2011.02.021','lower lid or nasal, 18 patients'],['Akaishi 2011','10.1590/s0004-27492011000400011','lower lid crease, 25 patients'],['Kaynak-Hekimhan 2011','10.1097/IOP.0b013e3181e9a361','transconjunctival, 25 eyes'],['Ekinci 2014','10.2147/OPTH.S57382','W-shaped scars were less visible than straight ones, 16 patients'],['Wadwekar 2019','10.1016/j.sjopt.2019.01.009','W-shaped scars were more visible than curved ones, 64 patients'],['Ciftci 2010','10.1097/IOP.0b013e3181bb5942','suturing the periosteum and lacrimal diaphragm, 366 patients'],['Vagefi 2009','10.1016/j.ophtha.2008.09.050','weak eyelid closure after external DCR, 215 patients']];
+let dc='tear';
+function showDcr(){
+  const x=DC[dc],skin='light-dark(#f7e0d2,#3b2a22)',vein='light-dark(#1f56a8,#8fc1ff)',bone='light-dark(#7a6a4c,#d8cdb4)';
+  const lab=(a,b,s,t='start',c='var(--ink)')=>`<text x="${a}" y="${b}" font-size="17" font-weight="700" text-anchor="${t}" fill="${c}">${s}</text>`;
+  const lead=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  $('dPick').innerHTML=Object.entries(DC).map(([a,b])=>`<button type="button" data-dc="${a}" aria-pressed="${a===dc}">${b.n}</button>`).join('');
+  $('dPic').innerHTML=`<svg viewBox="0 0 500 420" role="img" style="display:block;width:100%;height:auto" aria-label="Front view of the patient's left inner canthus with landmarks. Selected incision: ${x.n}. ${x.at}"><rect width="500" height="420" rx="6" fill="${skin}"/>
+   <path d="M0 0H62Q92 150 52 420H0Z" fill="light-dark(#efcdb9,#4d382d)"/>
+   <path d="M228 74Q340 18 474 78" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" opacity=".55"/>
+   <path d="M235 178Q350 62 470 165Q350 272 235 178Z" fill="light-dark(#fff,#ece8e1)" stroke="var(--ink)" stroke-width="3"/><circle cx="352" cy="166" r="42" fill="#5b3d2a"/><circle cx="352" cy="166" r="17" fill="#111"/><ellipse cx="247" cy="179" rx="8" ry="6" fill="#d98a86"/>
+   <path d="M200 158Q190 222 226 274Q284 338 372 338Q452 334 500 286" fill="none" stroke="${bone}" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/>
+   <ellipse cx="216" cy="198" rx="12" ry="40" fill="light-dark(#e2b93b,#c79a22)" opacity=".55"/>
+   <rect x="188" y="171" width="48" height="11" rx="4" fill="light-dark(#fff,#e9e6e0)" stroke="var(--ink)" stroke-width="2"/>
+   <path d="M206 420C196 340 170 262 168 180C167 130 178 92 196 52" fill="none" stroke="${vein}" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+   ${Object.entries(DC).filter(([a])=>a!==dc).map(([,b])=>`<path d="${b.d}" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".45" ${b.dash?'stroke-dasharray="7 6"':''}/>`).join('')}
+   <path d="${x.d}" fill="none" stroke="light-dark(#fff,#14161b)" stroke-width="13" stroke-linecap="round"/><path d="${x.d}" fill="none" stroke="var(--lk)" stroke-width="7" stroke-linecap="round" ${x.dash?'stroke-dasharray="12 11"':''}/>
+   ${lead(130,118,198,170)+lab(10,106,'Medial canthal')+lab(10,126,'tendon')+lead(120,345,186,330)+lab(10,352,'Angular vein',undefined,vein)+lab(392,372,'Orbital rim','middle')+lead(392,356,392,340)+lead(262,372,222,274)+lab(222,388,'Lacrimal crest')+lab(18,226,'Nose')}
+   <path d="M408 404H492M408 398V410M492 398V410" stroke="var(--ink)" stroke-width="2"/>${lab(400,410,'10 mm','end')}</svg>
+   <p class="note" style="margin-top:8px">Patient's left side, seen from the front. The red line is the chosen incision and the thin lines are the others. The yellow area is the lacrimal sac.</p>`;
+  $('dInfo').innerHTML=`<h2>${x.n}</h2><p style="font-size:18px;max-width:62ch">${x.at}</p><h3 style="margin-top:20px">Advantage</h3><p style="max-width:62ch">${x.good}</p><h3 style="margin-top:16px">Drawback</h3><p style="max-width:62ch">${x.bad}</p><h3 style="margin-top:16px">Evidence</h3><p style="max-width:62ch">${x.ev}</p>`;
+}
+$('dPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;dc=b.dataset.dc;showDcr();$('dPick').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+$('dRefs').innerHTML=DR.map(([a,d,n])=>`<li>${a}, ${n}. <a href="https://doi.org/${d}">${d}</a></li>`).join('');
+showDcr();
+function route(){const h=({'#hess':'#hess','#socket':'#socket','#dcr':'#dcr'})[location.hash]||'#learn';$('vSock').hidden=h!=='#socket';$('vDcr').hidden=h!=='#dcr';$('vHess').hidden=h!=='#hess';$('vLearn').hidden=h!=='#learn';
   document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
